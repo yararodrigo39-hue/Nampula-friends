@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nampula friends — Rede Social Local</title>
+  <meta name="theme-color" content="#2e7d32" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f2fbf4;
+      --green-light: #e6f6ea;
+      --green-border: #b7e4c2;
+      --green-main: #2e7d32;
+      --green-dark: #1b5e20;
+      --ink: #132a1c;
+      --muted: #4b6353;
+      --border: #cde7d3;
+      --warn-bg: #f6fcf7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--green-light);
+      border-bottom: 2px solid var(--green-border);
+      padding: 1rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      color: var(--green-dark);
+    }
+
+    .brand p {
+      margin: 0.15rem 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .session-pill {
+      background: var(--bg);
+      border: 1px solid var(--green-border);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.85rem;
+      color: var(--green-dark);
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 1.25rem;
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tab-btn {
+      background: var(--bg);
+      color: var(--green-dark);
+      border: 1px solid var(--green-border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--green-light);
+      border-color: var(--green-main);
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .card-green {
+      background: var(--surface);
+      border: 1px solid var(--green-border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .card h2,
+    .card-green h2 {
+      margin: 0 0 0.65rem;
+      font-size: 1.02rem;
+      color: var(--green-dark);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      color: var(--green-dark);
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.62rem 0.72rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 8px;
+      padding: 0.55rem 0.9rem;
+      font-weight: 600;
+    }
+
+    .btn-green {
+      background: var(--green-light);
+      color: var(--green-dark);
+      border: 1px solid var(--green-main);
+    }
+
+    .btn-outline {
+      background: var(--bg);
+      color: var(--green-dark);
+      border: 1px solid var(--green-border);
+    }
+
+    .btn-danger {
+      background: var(--bg);
+      color: #7f1d1d;
+      border: 1px solid #fecaca;
+    }
+
+    .list {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .user-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+    }
+
+    .meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--green-light);
+      color: var(--green-dark);
+      border: 1px solid var(--green-border);
+      border-radius: 999px;
+      padding: 0.12rem 0.55rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      margin-left: 0.35rem;
+    }
+
+    .chat-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--warn-bg);
+      padding: 0.75rem;
+      max-height: 290px;
+      overflow-y: auto;
+      display: grid;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .msg {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    .msg.mine {
+      background: var(--green-light);
+      border-color: var(--green-border);
+    }
+
+    .rules-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: grid;
+      gap: 0.4rem;
+      font-size: 0.92rem;
+    }
+
+    .notice {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--green-dark);
+      font-weight: 600;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .contact-footer {
+      background: var(--green-light);
+      border: 1px solid var(--green-border);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .contact-footer a {
+      text-decoration: none;
+      color: var(--green-dark);
+      background: var(--bg);
+      border: 1px solid var(--green-main);
+      border-radius: 8px;
+      padding: 0.45rem 0.75rem;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>Nampula friends</h1>
+        <p>Rede social local • Fundo branco e verde claro</p>
+      </div>
+      <div id="session-pill" class="session-pill">Conta ativa: Rodrigo (@rodrigo)</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="nav-tabs" aria-label="Secções">
+      <button type="button" class="tab-btn active" data-tab="directory">Procurar e Amizades</button>
+      <button type="button" class="tab-btn" data-tab="chat">Conversar</button>
+      <button type="button" class="tab-btn" data-tab="account">Conta e Registo</button>
+      <button type="button" class="tab-btn" data-tab="rules">Regras de Segurança</button>
+    </nav>
+
+    <!-- SECÇÃO 1: PROCURAR E AMIZADES -->
+    <section id="tab-directory" class="card">
+      <h2>Encontrar pessoas já registadas</h2>
+      <div class="grid-2" style="margin-bottom: 0.75rem;">
+        <div>
+          <label for="search-input">Procurar por nome, @utilizador ou bairro</label>
+          <input id="search-input" type="search" placeholder="Ex.: Laisa, @laisa, Carrupeia..." />
+        </div>
+        <div>
+          <label for="zone-filter">Filtrar bairro</label>
+          <select id="zone-filter">
+            <option value="Todos">Todos os bairros</option>
+            <option value="Carrupeia">Carrupeia</option>
+            <option value="Napipine">Napipine</option>
+            <option value="Namicopo">Namicopo</option>
+            <option value="Nampaco">Nampaco</option>
+            <option value="Centro">Centro</option>
+          </select>
+        </div>
+      </div>
+      <div id="users-list" class="list"></div>
+    </section>
+
+    <!-- SECÇÃO 2: CONVERSAR -->
+    <section id="tab-chat" class="card hidden">
+      <h2>Conversar</h2>
+      <div class="grid-2" style="margin-bottom: 0.75rem;">
+        <div>
+          <label for="chat-peer">Escolher contacto registado</label>
+          <select id="chat-peer"></select>
+        </div>
+        <div style="display:flex; align-items:flex-end;">
+          <div id="chat-status" class="meta"></div>
+        </div>
+      </div>
+      <div id="chat-box" class="chat-box" aria-live="polite"></div>
+      <form id="chat-form" style="display:grid; gap:0.6rem;">
+        <label for="chat-input">Mensagem (links externos e dados sensíveis são bloqueados)</label>
+        <textarea id="chat-input" placeholder="Escreva uma mensagem segura para a comunidade..." required></textarea>
+        <div class="actions">
+          <button type="submit" class="btn-green">Enviar mensagem</button>
+        </div>
+        <div id="chat-notice" class="notice"></div>
+      </form>
+    </section>
+
+    <!-- SECÇÃO 3: CONTA E REGISTO -->
+    <section id="tab-account" class="grid-2 hidden">
+      <div class="card">
+        <h2>Registar novo membro</h2>
+        <form id="register-form" style="display:grid; gap:0.65rem;">
+          <div>
+            <label for="reg-name">Nome completo ou conhecido</label>
+            <input id="reg-name" type="text" required placeholder="Ex.: Amélia Macamo" />
+          </div>
+          <div>
+            <label for="reg-handle">@utilizador único</label>
+            <input id="reg-handle" type="text" required placeholder="Ex.: amelia_nampula" />
+          </div>
+          <div>
+            <label for="reg-zone">Bairro em Nampula</label>
+            <select id="reg-zone">
+              <option value="Carrupeia">Carrupeia</option>
+              <option value="Napipine">Napipine</option>
+              <option value="Namicopo">Namicopo</option>
+              <option value="Nampaco">Nampaco</option>
+              <option value="Centro">Centro</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-green">Criar conta e entrar</button>
+          <div id="reg-notice" class="notice"></div>
+        </form>
+      </div>
+
+      <div class="card-green">
+        <h2>Trocar conta ativa</h2>
+        <label for="switch-account">Entrar como membro registado</label>
+        <select id="switch-account" style="margin-bottom:0.65rem;"></select>
+        <button id="switch-btn" type="button" class="btn-outline">Ativar conta</button>
+        <p class="meta" style="margin-top:0.75rem;">
+          Apenas utilizadores registados podem enviar pedidos de amizade e conversar.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 4: REGRAS DE SEGURANÇA -->
+    <section id="tab-rules" class="card-green hidden">
+      <h2>Regras para evitar insegurança</h2>
+      <ul class="rules-list">
+        <li><strong>Identidade verificada na rede:</strong> apenas contas registadas com <code>@utilizador</code> podem enviar mensagens ou pedidos de amizade.</li>
+        <li><strong>Sem dados sensíveis no chat:</strong> o sistema bloqueia automaticamente palavras-chave como PIN, senha, palavra-passe, OTP, CVV, IBAN/NIB e números longos de cartão.</li>
+        <li><strong>Sem links suspeitos:</strong> mensagens com <code>http://</code>, <code>https://</code>, <code>bit.ly</code> ou encurtadores são bloqueadas para reduzir phishing.</li>
+        <li><strong>Bloqueio e denúncia imediata:</strong> pode bloquear qualquer pessoa; contas bloqueadas não aparecem nas suas conversas nem recebem interações suas.</li>
+        <li><strong>Encontros locais com cautela:</strong> combine encontros de estudo ou comunidade apenas em locais públicos de Nampula durante o dia.</li>
+        <li><strong>Limite anti-spam:</strong> o sistema impede mensagens repetidas em sequência e exige texto mínimo.</li>
+      </ul>
+    </section>
+
+    <footer class="contact-footer">
+      <div class="meta">Suporte local: <strong>yararodrigo39@gmail.com</strong> • <strong>+28861502734</strong></div>
+      <div class="actions">
+        <a href="https://wa.me/28861502734" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="mailto:yararodrigo39@gmail.com?subject=Seguranca%20-%20Nampula%20friends">Reportar abuso</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const KEYS = {
+      users: "nf_users_v1",
+      current: "nf_current_v1",
+      friends: "nf_friends_v1",
+      blocked: "nf_blocked_v1",
+      messages: "nf_messages_v1"
+    };
+
+    const DEFAULT_USERS = [
+      { id: "u1", name: "Rodrigo", handle: "rodrigo", zone: "Carrupeia" },
+      { id: "u2", name: "Laisa Leonel", handle: "laisa", zone: "Napipine" },
+      { id: "u3", name: "Carlos Mutola", handle: "carlos_m", zone: "Namicopo" },
+      { id: "u4", name: "Helena Cuamba", handle: "helena_np", zone: "Nampaco" }
+    ];
+
+    let users = loadJson(KEYS.users, DEFAULT_USERS);
+    let currentUserId = localStorage.getItem(KEYS.current) || "u1";
+    let friendships = loadJson(KEYS.friends, { u1: ["u2"] });
+    let blockedByUser = loadJson(KEYS.blocked, { u1: [] });
+    let messages = loadJson(KEYS.messages, [
+      { id: "m1", from: "u2", to: "u1", text: "Olá Rodrigo! Tudo bem por Carrupeia?", time: "Hoje" }
+    ]);
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = JSON.parse(localStorage.getItem(key));
+        return raw ?? fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveAll() {
+      localStorage.setItem(KEYS.users, JSON.stringify(users));
+      localStorage.setItem(KEYS.current, currentUserId);
+      localStorage.setItem(KEYS.friends, JSON.stringify(friendships));
+      localStorage.setItem(KEYS.blocked, JSON.stringify(blockedByUser));
+      localStorage.setItem(KEYS.messages, JSON.stringify(messages));
+    }
+
+    function currentUser() {
+      return users.find((u) => u.id === currentUserId) || users[0];
+    }
+
+    function areFriends(a, b) {
+      return (friendships[a] || []).includes(b) || (friendships[b] || []).includes(a);
+    }
+
+    function isBlocked(blocker, target) {
+      return (blockedByUser[blocker] || []).includes(target) || (blockedByUser[target] || []).includes(blocker);
+    }
+
+    function validateSafeMessage(text) {
+      const clean = text.trim();
+      if (clean.length < 2) return "Escreva uma mensagem com pelo menos 2 caracteres.";
+      if (clean.length > 500) return "Limite de 500 caracteres por mensagem.";
+      if (/(https?:\/\/|www\.|bit\.ly|tinyurl|t\.me\/)/i.test(clean)) {
+        return "Bloqueado: links externos não são permitidos por segurança.";
+      }
+      if (/(senha|palavra-passe|password|pin|otp|cvv|iban|nib|cartao de credito|cartão de crédito)/i.test(clean)) {
+        return "Bloqueado: não partilhe senhas, PINs ou dados bancários.";
+      }
+      if (/\b\d{13,19}\b/.test(clean.replace(/\s+/g, ""))) {
+        return "Bloqueado: sequência numérica longa detetada (possível cartão).";
+      }
+      const me = currentUser().id;
+      const lastMine = [...messages].reverse().find((m) => m.from === me);
+      if (lastMine && lastMine.text.toLowerCase() === clean.toLowerCase()) {
+        return "Bloqueado: evite enviar mensagens repetidas em sequência.";
+      }
+      return null;
+    }
+
+    function renderHeader() {
+      const me = currentUser();
+      document.getElementById("session-pill").textContent = `Conta ativa: ${me.name} (@${me.handle})`;
+    }
+
+    function renderUsers() {
+      const me = currentUser();
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const zone = document.getElementById("zone-filter").value;
+      const container = document.getElementById("users-list");
+
+      const filtered = users.filter((u) => {
+        if (u.id === me.id) return false;
+        if (isBlocked(me.id, u.id)) return false;
+        if (zone !== "Todos" && u.zone !== zone) return false;
+        if (!q) return true;
+        return (
+          u.name.toLowerCase().includes(q) ||
+          u.handle.toLowerCase().includes(q) ||
+          u.zone.toLowerCase().includes(q)
+        );
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="meta">Nenhum utilizador registado encontrado com esse filtro.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((u) => {
+        const friend = areFriends(me.id, u.id);
+        return `
+          <div class="user-row">
+            <div>
+              <strong>${escapeHtml(u.name)}</strong>
+              <span class="meta">@${escapeHtml(u.handle)}</span>
+              <span class="badge">${escapeHtml(u.zone)}</span>
+              ${friend ? '<span class="badge">Amigo</span>' : ""}
+            </div>
+            <div class="actions">
+              ${
+                friend
+                  ? `<button type="button" class="btn-green" data-open-chat="${u.id}">Conversar</button>`
+                  : `<button type="button" class="btn-outline" data-add-friend="${u.id}">Adicionar amizade</button>`
+              }
+              <button type="button" class="btn-danger" data-block="${u.id}">Bloquear</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-add-friend]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("data-add-friend");
+          friendships[me.id] = Array.from(new Set([...(friendships[me.id] || []), targetId]));
+          saveAll();
+          renderUsers();
+          renderChatPeers();
+        });
+      });
+
+      container.querySelectorAll("[data-open-chat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const peerId = btn.getAttribute("data-open-chat");
+          switchTab("chat");
+          document.getElementById("chat-peer").value = peerId;
+          renderChat();
+        });
+      });
+
+      container.querySelectorAll("[data-block]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("data-block");
+          blockedByUser[me.id] = Array.from(new Set([...(blockedByUser[me.id] || []), targetId]));
+          friendships[me.id] = (friendships[me.id] || []).filter((id) => id !== targetId);
+          saveAll();
+          renderUsers();
+          renderChatPeers();
+          renderChat();
+        });
+      });
+    }
+
+    function renderChatPeers() {
+      const me = currentUser();
+      const select = document.getElementById("chat-peer");
+      const peers = users.filter((u) => u.id !== me.id && areFriends(me.id, u.id) && !isBlocked(me.id, u.id));
+
+      if (!peers.length) {
+        select.innerHTML = `<option value="">Adicione um amigo primeiro</option>`;
+        document.getElementById("chat-status").textContent = "Apenas amigos registados podem conversar.";
+        return;
+      }
+
+      const previous = select.value;
+      select.innerHTML = peers.map((p) => `<option value="${p.id}">${escapeHtml(p.name)} (@${escapeHtml(p.handle)})</option>`).join("");
+      if (peers.some((p) => p.id === previous)) {
+        select.value = previous;
+      }
+      document.getElementById("chat-status").textContent = "Conversa ativa entre amigos verificados.";
+    }
+
+    function renderChat() {
+      const me = currentUser();
+      const peerId = document.getElementById("chat-peer").value;
+      const box = document.getElementById("chat-box");
+
+      if (!peerId) {
+        box.innerHTML = `<div class="meta">Nenhuma amizade ativa para conversar.</div>`;
+        return;
+      }
+
+      const thread = messages.filter(
+        (m) => (m.from === me.id && m.to === peerId) || (m.from === peerId && m.to === me.id)
+      );
+
+      if (!thread.length) {
+        box.innerHTML = `<div class="meta">Sem mensagens ainda. Comece com uma saudação segura.</div>`;
+        return;
+      }
+
+      box.innerHTML = thread.map((m) => {
+        const sender = users.find((u) => u.id === m.from);
+        const mine = m.from === me.id;
+        return `
+          <div class="msg ${mine ? "mine" : ""}">
+            <strong>${escapeHtml(sender ? sender.name : "Membro")}</strong>
+            <span class="meta">• ${escapeHtml(m.time)}</span>
+            <div>${escapeHtml(m.text)}</div>
+          </div>
+        `;
+      }).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderAccountSwitch() {
+      const select = document.getElementById("switch-account");
+      select.innerHTML = users.map((u) => `<option value="${u.id}">${escapeHtml(u.name)} (@${escapeHtml(u.handle)})</option>`).join("");
+      select.value = currentUserId;
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+      ["directory", "chat", "account", "rules"].forEach((name) => {
+        document.getElementById(`tab-${name}`).classList.toggle("hidden", name !== tabName);
+      });
+    }
+
+    function escapeHtml(value) {
+      const div = document.createElement("div");
+      div.textContent = value;
+      return div.innerHTML;
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById("search-input").addEventListener("input", renderUsers);
+    document.getElementById("zone-filter").addEventListener("change", renderUsers);
+    document.getElementById("chat-peer").addEventListener("change", renderChat);
+
+    document.getElementById("chat-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const me = currentUser();
+      const peerId = document.getElementById("chat-peer").value;
+      const input = document.getElementById("chat-input");
+      const notice = document.getElementById("chat-notice");
+
+      if (!peerId || !areFriends(me.id, peerId)) {
+        notice.textContent = "Adicione a pessoa como amizade antes de enviar mensagens.";
+        return;
+      }
+
+      const error = validateSafeMessage(input.value);
+      if (error) {
+        notice.textContent = error;
+        return;
+      }
+
+      messages.push({
+        id: "m_" + Date.now(),
+        from: me.id,
+        to: peerId,
+        text: input.value.trim(),
+        time: "Agora"
+      });
+      saveAll();
+      input.value = "";
+      notice.textContent = "Mensagem enviada com verificação de segurança.";
+      renderChat();
+    });
+
+    document.getElementById("register-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("reg-name").value.trim();
+      const handleRaw = document.getElementById("reg-handle").value.trim().toLowerCase().replace(/^@+/, "");
+      const zone = document.getElementById("reg-zone").value;
+      const notice = document.getElementById("reg-notice");
+
+      if (!/^[a-z0-9_]{3,20}$/.test(handleRaw)) {
+        notice.textContent = "Use apenas letras minúsculas, números ou _ (3 a 20 caracteres).";
+        return;
+      }
+      if (users.some((u) => u.handle === handleRaw)) {
+        notice.textContent = "Esse @utilizador já está registado.";
+        return;
+      }
+
+      const newUser = { id: "u_" + Date.now(), name, handle: handleRaw, zone };
+      users.push(newUser);
+      currentUserId = newUser.id;
+      saveAll();
+      e.target.reset();
+      notice.textContent = `Conta @${handleRaw} criada e ativada.`;
+      renderAll();
+    });
+
+    document.getElementById("switch-btn").addEventListener("click", () => {
+      currentUserId = document.getElementById("switch-account").value;
+      saveAll();
+      renderAll();
+    });
+
+    function renderAll() {
+      renderHeader();
+      renderUsers();
+      renderChatPeers();
+      renderChat();
+      renderAccountSwitch();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
