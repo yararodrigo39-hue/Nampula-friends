@@ -3,23 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1b5e20" />
-  <title>Nampula Friends — Rede Social da Província de Nampula</title>
+  <meta name="theme-color" content="#1877f2" />
+  <title>Nampula Friends — Rede Social</title>
   <style>
     :root {
-      --bg: #f3f6f4;
+      --bg: #f0f2f5;
       --surface: #ffffff;
-      --surface-2: #eef4f0;
-      --ink: #122117;
-      --muted: #5a6d61;
-      --line: #d6e2da;
-      --green: #1f7a38;
-      --green-dark: #145326;
-      --green-soft: #e3f3e8;
-      --danger: #c62828;
-      --live: #e53935;
-      --radius: 16px;
-      --shadow: 0 8px 24px rgba(18, 33, 23, 0.06);
+      --surface-2: #e4e6eb;
+      --ink: #050505;
+      --muted: #65676b;
+      --line: #dadde1;
+      --primary: #1877f2;
+      --primary-dark: #145dbf;
+      --accent: #1f7a38;
+      --live: #e41e3f;
+      --radius: 12px;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     }
 
     * { box-sizing: border-box; }
@@ -28,263 +27,162 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.45;
     }
 
-    /* Topbar */
+    /* Barra superior estilo Facebook */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
+      z-index: 50;
+      background: var(--surface);
       border-bottom: 1px solid var(--line);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
     }
     .topbar-inner {
-      max-width: 1180px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 8px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
       gap: 10px;
-      font-weight: 800;
-      font-size: 1.1rem;
-      color: var(--green-dark);
-    }
-    .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--green), var(--green-dark));
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 1.15rem;
-    }
-    .nav-pills {
-      display: flex;
-      gap: 6px;
       flex-wrap: wrap;
     }
-    .pill-btn {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      padding: 8px 13px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: 0.15s ease;
+    .brand-group { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 220px; }
+    .logo {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 1rem;
+      flex-shrink: 0;
     }
-    .pill-btn:hover { background: var(--surface-2); }
-    .pill-btn.active {
-      background: var(--green);
-      color: #fff;
-      border-color: var(--green);
+    .search-box {
+      flex: 1; max-width: 280px;
+      background: var(--bg); border: none; border-radius: 999px;
+      padding: 9px 14px; font-size: 0.92rem;
+    }
+    .nav-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+    .nav-tab {
+      border: none; background: transparent; color: var(--muted);
+      font-weight: 700; font-size: 0.9rem; padding: 9px 14px;
+      border-radius: 10px; cursor: pointer; position: relative;
+    }
+    .nav-tab.active { color: var(--primary); background: rgba(24, 119, 242, 0.1); }
+    .badge-count {
+      background: var(--live); color: #fff; font-size: 0.72rem;
+      padding: 1px 6px; border-radius: 999px; margin-left: 4px;
     }
 
-    /* Layout */
-    .container {
-      max-width: 1180px;
-      margin: 18px auto 84px;
-      padding: 0 16px;
+    /* Layout 3 colunas */
+    .layout {
+      max-width: 1280px;
+      margin: 14px auto 70px;
+      padding: 0 12px;
       display: grid;
-      grid-template-columns: 280px 1fr 310px;
-      gap: 18px;
+      grid-template-columns: 270px minmax(0, 1fr) 290px;
+      gap: 16px;
       align-items: start;
     }
-    @media (max-width: 980px) {
-      .container { grid-template-columns: 1fr; }
-      .sidebar-left, .sidebar-right { display: none; }
-      .sidebar-left.mobile-show, .sidebar-right.mobile-show { display: block; }
+    @media (max-width: 1020px) {
+      .layout { grid-template-columns: 1fr; }
+      .col-left, .col-right { display: none; }
     }
 
     .card {
       background: var(--surface);
-      border: 1px solid var(--line);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: 16px;
+      padding: 14px;
       margin-bottom: 14px;
     }
-    .card h2, .card h3 {
-      margin: 0 0 10px;
-      font-size: 1.02rem;
-    }
-    .muted { color: var(--muted); font-size: 0.88rem; }
-
-    /* Avatar */
-    .avatar {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--green-soft);
-      background: var(--green-soft);
-      flex-shrink: 0;
-    }
-    .avatar-lg {
-      width: 84px;
-      height: 84px;
-    }
+    .muted { color: var(--muted); font-size: 0.86rem; }
     .row { display: flex; align-items: center; gap: 10px; }
     .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-
-    /* Form controls */
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      background: #fff;
-      color: var(--ink);
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: 2px solid rgba(31, 122, 56, 0.25);
-      border-color: var(--green);
-    }
-    textarea { min-height: 84px; resize: vertical; }
-    label { display: block; font-size: 0.85rem; font-weight: 600; margin: 8px 0 4px; color: var(--muted); }
-
-    .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: 0.15s ease;
-    }
-    .btn-primary { background: var(--green); color: #fff; }
-    .btn-primary:hover { background: var(--green-dark); }
-    .btn-soft { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-sm { padding: 6px 10px; font-size: 0.82rem; border-radius: 10px; }
-
-    /* Emoji bar */
-    .emoji-bar {
-      display: flex;
-      gap: 4px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-    .emoji-btn {
-      border: 1px solid var(--line);
-      background: var(--surface-2);
-      border-radius: 8px;
-      padding: 4px 7px;
-      cursor: pointer;
-      font-size: 1rem;
-    }
-
-    /* Media previews */
-    .media-box {
-      margin-top: 10px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: #000;
-    }
-    .media-box img, .media-box video {
-      width: 100%;
-      max-height: 390px;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Post actions */
-    .post-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
-    }
-    .tag {
-      display: inline-block;
-      background: var(--green-soft);
-      color: var(--green-dark);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-    .live-pill {
-      background: var(--live);
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 999px;
-      letter-spacing: 0.04em;
-    }
-
-    /* Chat */
-    .chat-list {
-      max-height: 360px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 10px;
-      background: var(--surface-2);
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      margin-bottom: 10px;
-    }
-    .msg {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 9px 12px;
-      max-width: 88%;
-    }
-    .msg.mine {
-      align-self: flex-end;
-      background: var(--green-soft);
-      border-color: #bfe0c9;
-    }
-    .msg audio { width: 100%; height: 34px; margin-top: 6px; }
-
-    /* Auth / Register modal view */
-    .auth-wrap {
-      max-width: 520px;
-      margin: 28px auto;
-      padding: 0 16px;
-    }
     .hidden { display: none !important; }
 
-    /* Toast */
+    .avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      object-fit: cover; background: var(--surface-2); flex-shrink: 0;
+    }
+    .avatar-lg { width: 96px; height: 96px; border: 4px solid #fff; }
+    .cover-box {
+      height: 150px; border-radius: 10px; overflow: hidden;
+      background: linear-gradient(120deg, var(--primary), var(--accent));
+      margin-bottom: -44px;
+    }
+    .cover-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Stories */
+    .stories {
+      display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px;
+    }
+    .story {
+      flex: 0 0 118px; height: 175px; border-radius: 12px;
+      position: relative; overflow: hidden; background: #1c2430;
+      color: #fff; cursor: pointer; display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 10px; font-size: 0.8rem; font-weight: 700;
+    }
+    .story img.bg-media {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.72;
+    }
+    .story > span { position: relative; z-index: 2; text-shadow: 0 1px 4px rgba(0,0,0,0.8); }
+    .story-add { background: var(--surface-2); color: var(--ink); justify-content: center; align-items: center; text-align: center; }
+
+    input, select, textarea {
+      width: 100%; border: 1px solid var(--line); border-radius: 10px;
+      padding: 10px 12px; font-family: inherit; font-size: 0.94rem; background: var(--surface);
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin: 8px 0 4px; }
+
+    .btn {
+      border: none; border-radius: 8px; padding: 9px 12px;
+      font-weight: 700; font-size: 0.88rem; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-soft { background: var(--surface-2); color: var(--ink); }
+    .btn-live { background: var(--live); color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 0.82rem; }
+
+    .emoji-row { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 8px; }
+    .emoji-chip {
+      border: 1px solid var(--line); background: var(--bg);
+      border-radius: 8px; padding: 4px 7px; cursor: pointer;
+    }
+
+    .media-frame { margin-top: 10px; border-radius: 10px; overflow: hidden; background: #000; }
+    .media-frame img, .media-frame video { width: 100%; max-height: 430px; object-fit: cover; display: block; }
+
+    /* Reações */
+    .reaction-bar {
+      display: flex; gap: 4px; flex-wrap: wrap;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      padding: 6px 0; margin-top: 10px;
+    }
+    .react-btn {
+      flex: 1; min-width: 58px; border: none; background: transparent;
+      padding: 7px 6px; border-radius: 8px; font-weight: 700; font-size: 0.84rem;
+      cursor: pointer; color: var(--muted);
+    }
+    .react-btn:hover, .react-btn.active { background: var(--bg); color: var(--primary); }
+
+    .comments-box { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .comment-item { background: var(--bg); border-radius: 10px; padding: 8px 10px; font-size: 0.88rem; }
+
+    .chat-box {
+      max-height: 340px; overflow-y: auto; display: flex; flex-direction: column;
+      gap: 8px; padding: 10px; background: var(--bg); border-radius: 10px; margin-bottom: 10px;
+    }
+    .bubble { background: #fff; padding: 8px 12px; border-radius: 12px; max-width: 85%; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+    .bubble.mine { align-self: flex-end; background: #d9eaff; }
+    .bubble audio { width: 100%; height: 32px; margin-top: 4px; }
+
+    .auth-card { max-width: 500px; margin: 28px auto; padding: 0 14px; }
+    .pill { display: inline-block; background: #e7f3ff; color: var(--primary); font-size: 0.76rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
     .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--ink);
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      z-index: 99;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: #111; color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 0.88rem; font-weight: 600; opacity: 0; pointer-events: none; transition: 0.2s; z-index: 99;
     }
     .toast.show { opacity: 1; }
   </style>
@@ -292,203 +190,205 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-badge">NF</div>
-        <div>
-          <div>Nampula Friends</div>
-          <div class="muted" style="font-size:0.74rem;font-weight:600;">23 Distritos • Província de Nampula</div>
-        </div>
+      <div class="brand-group">
+        <div class="logo">NF</div>
+        <input id="globalSearch" class="search-box" type="search" placeholder="Pesquisar em Nampula Friends..." />
       </div>
-
-      <nav class="nav-pills" id="mainNav">
-        <button class="pill-btn active" data-tab="feed">Feed</button>
-        <button class="pill-btn" data-tab="live">Ao Vivo</button>
-        <button class="pill-btn" data-tab="chat">Conversas & Voz</button>
-        <button class="pill-btn" data-tab="profile">Meu Perfil</button>
+      <nav class="nav-tabs" id="navTabs">
+        <button class="nav-tab active" data-tab="feed">Feed</button>
+        <button class="nav-tab" data-tab="friends">Amigos</button>
+        <button class="nav-tab" data-tab="groups">Grupos</button>
+        <button class="nav-tab" data-tab="live">Live</button>
+        <button class="nav-tab" data-tab="chat">Chat</button>
+        <button class="nav-tab" data-tab="alerts">Alertas <span id="alertBadge" class="badge-count">0</span></button>
+        <button class="nav-tab" data-tab="profile">Perfil</button>
       </nav>
     </div>
   </header>
 
-  <!-- REGISTO / ENTRAR -->
-  <section id="authSection" class="auth-wrap">
+  <!-- REGISTO -->
+  <section id="authWrap" class="auth-card">
     <div class="card">
-      <h2>Criar conta — Nampula Friends</h2>
-      <p class="muted">Escolhe o teu distrito na província de Nampula e adiciona a tua foto de perfil para começar.</p>
-      <form id="registerForm">
-        <label for="regName">Nome completo</label>
-        <input id="regName" type="text" required placeholder="Ex.: Yara Rodrigo" />
-
-        <label for="regDistrict">Distrito (23 distritos da província de Nampula)</label>
+      <h2 style="margin:0 0 6px;">Entrar no Nampula Friends</h2>
+      <p class="muted" style="margin:0 0 12px;">Escolhe o teu distrito (23 distritos da província de Nampula) e a tua foto de perfil.</p>
+      <form id="authForm">
+        <label>Nome completo</label>
+        <input id="regName" required placeholder="Ex.: Yara Rodrigo" />
+        <label>Distrito</label>
         <select id="regDistrict" required></select>
-
-        <label for="regBio">Sobre ti (opcional)</label>
-        <input id="regBio" type="text" placeholder="Ex.: Estudante, empreendedor, música..." />
-
-        <label for="regPhoto">Foto de perfil</label>
+        <label>Bio curta</label>
+        <input id="regBio" placeholder="Ex.: Empreendedor em Nampula" />
+        <label>Foto de perfil</label>
         <input id="regPhoto" type="file" accept="image/*" />
         <div class="row" style="margin-top:8px;">
-          <img id="regPhotoPreview" class="avatar avatar-lg" src="" alt="Pré-visualização" />
-          <span class="muted">Se não escolheres foto, será criada uma inicial automática.</span>
+          <img id="regPreview" class="avatar" alt="Foto" />
+          <span class="muted">Pré-visualização do perfil</span>
         </div>
-
-        <div style="margin-top:14px;">
-          <button class="btn btn-primary" type="submit" style="width:100%;">Entrar na rede social</button>
-        </div>
+        <button class="btn btn-primary" style="width:100%;margin-top:14px;" type="submit">Criar conta e entrar</button>
       </form>
     </div>
   </section>
 
-  <!-- APLICAÇÃO PRINCIPAL -->
-  <main id="appSection" class="container hidden">
-    <!-- Coluna esquerda -->
-    <aside class="sidebar-left" id="leftCol">
+  <!-- APP -->
+  <main id="appWrap" class="layout hidden">
+    <aside class="col-left">
       <div class="card">
-        <div class="row">
-          <img id="sideAvatar" class="avatar" src="" alt="Perfil" />
+        <div class="row" style="cursor:pointer;" onclick="openTab('profile')">
+          <img id="leftAvatar" class="avatar" alt="Perfil" />
           <div>
-            <div id="sideName" style="font-weight:800;"></div>
-            <div id="sideDistrict" class="tag"></div>
+            <div id="leftName" style="font-weight:800;"></div>
+            <div id="leftDistrict" class="pill"></div>
           </div>
         </div>
-        <p id="sideBio" class="muted" style="margin:10px 0;"></p>
-        <button class="btn btn-soft btn-sm" style="width:100%;" onclick="switchTab('profile')">Editar perfil e foto</button>
+        <div style="margin-top:12px;display:grid;gap:6px;">
+          <button class="btn btn-soft" style="justify-content:flex-start;" onclick="openTab('friends')">👥 Amigos</button>
+          <button class="btn btn-soft" style="justify-content:flex-start;" onclick="openTab('groups')">🏘️ Grupos de Nampula</button>
+          <button class="btn btn-soft" style="justify-content:flex-start;" onclick="openTab('live')">🔴 Transmissões ao vivo</button>
+          <button class="btn btn-soft" style="justify-content:flex-start;" onclick="openTab('chat')">🎙️ Mensagens e voz</button>
+        </div>
       </div>
 
       <div class="card">
-        <h3>Filtrar por distrito</h3>
+        <label style="margin-top:0;">Filtrar feed por distrito</label>
         <select id="districtFilter"></select>
-        <div class="muted" style="margin-top:8px;">Total de distritos: 23</div>
       </div>
     </aside>
 
-    <!-- Coluna central -->
     <section>
-      <!-- TAB: FEED -->
+      <!-- FEED -->
       <div id="tab-feed">
         <div class="card">
-          <h2>Criar publicação</h2>
-          <textarea id="postText" placeholder="O que está a acontecer no teu distrito?"></textarea>
-          <div class="emoji-bar" id="postEmojis"></div>
-
-          <div class="row" style="margin-top:10px;flex-wrap:wrap;">
-            <label class="btn btn-soft btn-sm" style="margin:0;">
-              📷 Foto
-              <input id="postPhotoInput" type="file" accept="image/*" hidden />
-            </label>
-            <label class="btn btn-soft btn-sm" style="margin:0;">
-              🎥 Vídeo
-              <input id="postVideoInput" type="file" accept="video/*" hidden />
-            </label>
-            <button class="btn btn-soft btn-sm" type="button" id="clearMediaBtn">Limpar média</button>
-            <button class="btn btn-primary btn-sm" type="button" id="publishPostBtn" style="margin-left:auto;">Publicar</button>
+          <div class="row-between" style="margin-bottom:8px;">
+            <strong>Stories da Província</strong>
+            <label class="btn btn-soft btn-sm" style="margin:0;">+ Criar Story <input id="storyInput" type="file" accept="image/*,video/*" hidden /></label>
           </div>
-          <div id="postMediaPreview" class="media-box hidden"></div>
+          <div id="storiesList" class="stories"></div>
         </div>
 
-        <div id="postsContainer"></div>
+        <div class="card">
+          <div class="row">
+            <img id="composerAvatar" class="avatar" alt="Eu" />
+            <textarea id="postInput" placeholder="No que estás a pensar em Nampula?"></textarea>
+          </div>
+          <div class="emoji-row" id="postEmojis"></div>
+          <div class="row" style="margin-top:10px;flex-wrap:wrap;">
+            <select id="postGroup" style="max-width:210px;">
+              <option value="Geral">Grupo: Geral</option>
+              <option value="Comércio & Negócios">Grupo: Comércio & Negócios</option>
+              <option value="Estudantes">Grupo: Estudantes</option>
+              <option value="Cultura & Eventos">Grupo: Cultura & Eventos</option>
+            </select>
+            <label class="btn btn-soft btn-sm" style="margin:0;">📷 Foto <input id="postPhoto" type="file" accept="image/*" hidden /></label>
+            <label class="btn btn-soft btn-sm" style="margin:0;">🎥 Vídeo <input id="postVideo" type="file" accept="video/*" hidden /></label>
+            <button class="btn btn-soft btn-sm" id="clearDraftBtn" type="button">Limpar</button>
+            <button class="btn btn-primary btn-sm" id="publishBtn" type="button" style="margin-left:auto;">Publicar</button>
+          </div>
+          <div id="draftPreview" class="media-frame hidden"></div>
+        </div>
+
+        <div id="feedList"></div>
       </div>
 
-      <!-- TAB: AO VIVO -->
+      <!-- AMIGOS -->
+      <div id="tab-friends" class="hidden">
+        <div class="card">
+          <h2 style="margin:0 0 8px;">Pessoas de Nampula</h2>
+          <div id="peopleList" style="display:grid;gap:10px;"></div>
+        </div>
+      </div>
+
+      <!-- GRUPOS -->
+      <div id="tab-groups" class="hidden">
+        <div class="card">
+          <h2 style="margin:0 0 8px;">Grupos Comunitários</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;" id="groupButtons"></div>
+        </div>
+      </div>
+
+      <!-- LIVE -->
       <div id="tab-live" class="hidden">
         <div class="card">
           <div class="row-between">
-            <div>
-              <h2 style="margin:0;">Transmissão ao Vivo</h2>
-              <div class="muted">Partilha momentos em direto com a comunidade de Nampula.</div>
-            </div>
-            <span id="liveBadge" class="tag">OFFLINE</span>
+            <h2 style="margin:0;">Estúdio Ao Vivo</h2>
+            <span id="liveStatus" class="pill">OFFLINE</span>
           </div>
-
-          <input id="liveTitle" type="text" placeholder="Título da live (ex.: Feira em Nacala, conversa comunitária...)" style="margin-top:12px;" />
-
-          <div class="media-box" style="margin-top:12px;">
-            <video id="liveVideo" autoplay playsinline muted controls></video>
+          <input id="liveTitle" placeholder="Título da transmissão..." style="margin-top:10px;" />
+          <div class="media-frame" style="margin-top:10px;">
+            <video id="livePreview" autoplay playsinline muted controls></video>
           </div>
-
-          <div class="row" style="margin-top:12px;flex-wrap:wrap;">
-            <button class="btn btn-primary" id="startLiveBtn">🔴 Iniciar Live</button>
-            <button class="btn btn-danger hidden" id="stopLiveBtn">⏹ Encerrar Live</button>
-            <span id="liveViewers" class="muted">0 espectadores</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Chat da Live</h3>
-          <div id="liveChatList" class="chat-list" style="max-height:220px;"></div>
-          <div class="row">
-            <input id="liveChatInput" type="text" placeholder="Comentar na live..." />
-            <button class="btn btn-primary" id="sendLiveChatBtn">Enviar</button>
+          <div class="row" style="margin-top:10px;">
+            <button class="btn btn-live" id="goLiveBtn">🔴 Iniciar Live</button>
+            <button class="btn btn-soft hidden" id="endLiveBtn">⏹ Encerrar</button>
           </div>
         </div>
       </div>
 
-      <!-- TAB: CHAT E VOZ -->
+      <!-- CHAT -->
       <div id="tab-chat" class="hidden">
         <div class="card">
-          <h2>Conversas & Mensagens de Voz</h2>
-          <p class="muted">Escreve à vontade com emojis ou grava uma nota de voz.</p>
-
-          <div id="chatList" class="chat-list"></div>
-          <div class="emoji-bar" id="chatEmojis" style="margin-bottom:8px;"></div>
-
+          <h2 style="margin:0 0 8px;">Conversas & Notas de Voz</h2>
+          <div id="chatBox" class="chat-box"></div>
+          <div class="emoji-row" id="chatEmojis" style="margin-bottom:8px;"></div>
           <div class="row">
-            <input id="chatInput" type="text" placeholder="Escreve uma mensagem..." />
+            <input id="chatText" placeholder="Escreve uma mensagem..." />
             <button class="btn btn-primary" id="sendChatBtn">Enviar</button>
           </div>
-
-          <div class="row" style="margin-top:10px;flex-wrap:wrap;">
-            <button class="btn btn-soft" id="recordBtn">🎙️ Gravar voz</button>
-            <button class="btn btn-danger hidden" id="stopRecordBtn">⏹ Parar e enviar áudio</button>
-            <span id="recordStatus" class="muted"></span>
+          <div class="row" style="margin-top:8px;">
+            <button class="btn btn-soft" id="recBtn">🎙️ Gravar voz</button>
+            <button class="btn btn-live hidden" id="stopRecBtn">⏹ Enviar áudio</button>
+            <span id="recState" class="muted"></span>
           </div>
         </div>
       </div>
 
-      <!-- TAB: PERFIL -->
+      <!-- ALERTAS -->
+      <div id="tab-alerts" class="hidden">
+        <div class="card">
+          <div class="row-between">
+            <h2 style="margin:0;">Notificações</h2>
+            <button class="btn btn-soft btn-sm" id="clearAlertsBtn">Marcar lidas</button>
+          </div>
+          <div id="alertsList" style="margin-top:10px;display:grid;gap:8px;"></div>
+        </div>
+      </div>
+
+      <!-- PERFIL -->
       <div id="tab-profile" class="hidden">
         <div class="card">
-          <h2>Meu Perfil</h2>
-          <div class="row" style="margin-bottom:12px;">
-            <img id="profileAvatar" class="avatar avatar-lg" src="" alt="Foto de perfil" />
-            <div>
-              <div id="profileDisplayName" style="font-size:1.15rem;font-weight:800;"></div>
-              <div id="profileDisplayDistrict" class="tag"></div>
+          <div class="cover-box"><img id="coverImg" alt="Capa" /></div>
+          <div class="row" style="padding:0 12px;align-items:flex-end;">
+            <img id="profileImg" class="avatar avatar-lg" alt="Perfil" />
+            <div style="padding-bottom:8px;">
+              <h2 id="profileTitle" style="margin:0;"></h2>
+              <span id="profileDistrictPill" class="pill"></span>
             </div>
           </div>
-
-          <label for="editName">Nome</label>
-          <input id="editName" type="text" />
-
-          <label for="editDistrict">Distrito</label>
+          <label>Foto de capa</label>
+          <input id="editCover" type="file" accept="image/*" />
+          <label>Foto de perfil</label>
+          <input id="editAvatar" type="file" accept="image/*" />
+          <label>Nome</label>
+          <input id="editName" />
+          <label>Distrito</label>
           <select id="editDistrict"></select>
-
-          <label for="editBio">Bio</label>
+          <label>Bio</label>
           <textarea id="editBio"></textarea>
-
-          <label for="editPhoto">Atualizar foto de perfil</label>
-          <input id="editPhoto" type="file" accept="image/*" />
-
-          <div class="row" style="margin-top:14px;flex-wrap:wrap;">
-            <button class="btn btn-primary" id="saveProfileBtn">Guardar alterações</button>
-            <button class="btn btn-soft" id="logoutBtn">Sair / Trocar conta</button>
+          <div class="row" style="margin-top:12px;flex-wrap:wrap;">
+            <button class="btn btn-primary" id="saveProfileBtn">Guardar perfil</button>
+            <button class="btn btn-soft" id="switchAccountBtn">Sair</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Coluna direita -->
-    <aside class="sidebar-right" id="rightCol">
+    <aside class="col-right">
       <div class="card">
-        <h3>Província de Nampula</h3>
-        <p class="muted">Rede comunitária aberta aos 23 distritos: Cidade de Nampula, Nacala Porto, Ilha de Moçambique, Monapo, Ribáuè, Malema e mais.</p>
+        <h3 style="margin:0 0 6px;">Comunidade Nampula</h3>
+        <p class="muted" style="margin:0;">23 distritos conectados. Reage, comenta, cria grupos e partilha vídeos ou notas de voz.</p>
       </div>
       <div class="card">
-        <h3>Dicas rápidas</h3>
-        <ul class="muted" style="padding-left:18px;margin:0;">
-          <li>Usa o filtro de distrito para ver posts locais.</li>
-          <li>Podes anexar fotos ou vídeos curtos.</li>
-          <li>No chat, grava notas de voz com 1 toque.</li>
-        </ul>
+        <h3 style="margin:0 0 8px;">Amigos (<span id="friendsCount">0</span>)</h3>
+        <div id="miniFriends" class="muted">Ainda sem amigos adicionados.</div>
       </div>
     </aside>
   </main>
@@ -496,479 +396,75 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const DISTRICTS_NAMPULA = [
-      "Cidade de Nampula",
-      "Angoche",
-      "Eráti",
-      "Ilha de Moçambique",
-      "Lalaua",
-      "Larde",
-      "Liúpo",
-      "Malema",
-      "Meconta",
-      "Mecubúri",
-      "Memba",
-      "Mogincual",
-      "Mogovolas",
-      "Moma",
-      "Monapo",
-      "Mossuril",
-      "Muecate",
-      "Murrupula",
-      "Nacala-a-Velha",
-      "Nacala Porto",
-      "Nampula (Distrito)",
-      "Nacaroa",
-      "Rapale",
-      "Ribáuè"
-    ].slice(0, 24);
-    // Nota: A província de Nampula tem 23 distritos administrativos (incluindo/excluindo conforme o critério municipal).
-    // Mantemos os 23 distritos exatos abaixo:
     const DISTRICTS_23 = [
       "Angoche", "Eráti", "Ilha de Moçambique", "Lalaua", "Larde", "Liúpo",
       "Malema", "Meconta", "Mecubúri", "Memba", "Mogincual", "Mogovolas",
       "Moma", "Monapo", "Mossuril", "Muecate", "Murrupula", "Nacala-a-Velha",
       "Nacala Porto", "Nampula (Cidade/Distrito)", "Nacaroa", "Rapale", "Ribáuè"
     ];
+    const GROUPS = ["Geral", "Comércio & Negócios", "Estudantes", "Cultura & Eventos"];
+    const EMOJIS = ["👍", "❤️", "😂", "😮", "😢", "🔥", "🇲🇿", "👏", "🎉", "🎙️"];
+    const SUGGESTED_PEOPLE = [
+      { name: "Amélia Mucavel", district: "Nacala Porto", bio: "Comércio e logística" },
+      { name: "Hélder Nhantumbo", district: "Ilha de Moçambique", bio: "Turismo e história" },
+      { name: "Sónia Macuácua", district: "Monapo", bio: "Professora e voluntária" },
+      { name: "Dércio Tivane", district: "Ribáuè", bio: "Agricultura e jovens" }
+    ];
 
-    const EMOJIS = ["😀", "😂", "❤️", "🔥", "👏", "🙌", "🇲🇿", "📸", "🎥", "🎙️", "🤝", "✨"];
-
-    const STORAGE_KEYS = {
-      user: "nf_user_v1",
-      posts: "nf_posts_v1",
-      chat: "nf_chat_v1",
-      liveChat: "nf_live_chat_v1"
+    const KEYS = {
+      user: "nf_fb_user_v1",
+      posts: "nf_fb_posts_v1",
+      stories: "nf_fb_stories_v1",
+      friends: "nf_fb_friends_v1",
+      chat: "nf_fb_chat_v1",
+      alerts: "nf_fb_alerts_v1"
     };
 
-    let currentUser = JSON.parse(localStorage.getItem(STORAGE_KEYS.user) || "null");
-    let posts = JSON.parse(localStorage.getItem(STORAGE_KEYS.posts) || "[]");
-    let chatMessages = JSON.parse(localStorage.getItem(STORAGE_KEYS.chat) || "[]");
-    let liveMessages = JSON.parse(localStorage.getItem(STORAGE_KEYS.liveChat) || "[]");
+    let user = JSON.parse(localStorage.getItem(KEYS.user) || "null");
+    let posts = JSON.parse(localStorage.getItem(KEYS.posts) || "[]");
+    let stories = JSON.parse(localStorage.getItem(KEYS.stories) || "[]");
+    let friends = JSON.parse(localStorage.getItem(KEYS.friends) || "[]");
+    let chat = JSON.parse(localStorage.getItem(KEYS.chat) || "[]");
+    let alerts = JSON.parse(localStorage.getItem(KEYS.alerts) || "[]");
 
-    let draftMedia = { type: null, dataUrl: null };
-    let tempRegPhoto = null;
+    let draftMedia = { type: null, url: null };
+    let regPhotoUrl = null;
     let liveStream = null;
-    let mediaRecorder = null;
+    let recorder = null;
     let audioChunks = [];
+    let activeGroupFilter = null;
 
-    function toast(msg) {
+    const esc = (s = "") => s.replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    const toast = (msg) => {
       const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2400);
-    }
-
-    function fallbackAvatar(name = "NF") {
-      const initials = name.split(" ").map(p => p[0]).join("").slice(0, 2).toUpperCase() || "NF";
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" rx="60" fill="#1f7a38"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="44" font-weight="700">${initials}</text></svg>`;
+      el.textContent = msg; el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    };
+    const avatarSvg = (name = "NF") => {
+      const init = name.split(" ").map(p => p[0]).join("").slice(0,2).toUpperCase() || "NF";
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" rx="60" fill="#1877f2"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="42" font-weight="700">${init}</text></svg>`;
       return "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svg)));
-    }
-
-    function populateDistrictSelects() {
-      const selects = ["regDistrict", "editDistrict", "districtFilter"];
-      selects.forEach(id => {
-        const sel = document.getElementById(id);
-        if (!sel) return;
-        sel.innerHTML = "";
-        if (id === "districtFilter") {
-          const allOpt = document.createElement("option");
-          allOpt.value = "ALL";
-          allOpt.textContent = "Todos os 23 distritos";
-          sel.appendChild(allOpt);
-        }
-        DISTRICTS_23.forEach(d => {
-          const opt = document.createElement("option");
-          opt.value = d;
-          opt.textContent = d;
-          sel.appendChild(opt);
-        });
-      });
-    }
-
-    function readFileAsDataUrl(file, cb) {
+    };
+    const readFile = (file, cb) => {
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => cb(reader.result);
-      reader.readAsDataURL(file);
+      const r = new FileReader();
+      r.onload = () => cb(r.result);
+      r.readAsDataURL(file);
+    };
+
+    function saveAll() {
+      localStorage.setItem(KEYS.user, JSON.stringify(user));
+      localStorage.setItem(KEYS.posts, JSON.stringify(posts));
+      localStorage.setItem(KEYS.stories, JSON.stringify(stories));
+      localStorage.setItem(KEYS.friends, JSON.stringify(friends));
+      localStorage.setItem(KEYS.chat, JSON.stringify(chat));
+      localStorage.setItem(KEYS.alerts, JSON.stringify(alerts));
     }
 
-    function renderEmojiBar(containerId, targetInputId) {
-      const bar = document.getElementById(containerId);
-      bar.innerHTML = "";
-      EMOJIS.forEach(em => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "emoji-btn";
-        btn.textContent = em;
-        btn.onclick = () => {
-          const inp = document.getElementById(targetInputId);
-          inp.value += em;
-          inp.focus();
-        };
-        bar.appendChild(btn);
-      });
+    function addAlert(text) {
+      alerts.unshift({ id: crypto.randomUUID(), text, read: false, time: new Date().toLocaleTimeString("pt-MZ", { hour: "2-digit", minute: "2-digit" }) });
+      saveAll();
+      renderAlerts();
     }
 
-    function syncUserUI() {
-      const auth = document.getElementById("authSection");
-      const app = document.getElementById("appSection");
-      if (!currentUser) {
-        auth.classList.remove("hidden");
-        app.classList.add("hidden");
-        document.getElementById("regPhotoPreview").src = fallbackAvatar("NF");
-        return;
-      }
-      auth.classList.add("hidden");
-      app.classList.remove("hidden");
-
-      const avatar = currentUser.photo || fallbackAvatar(currentUser.name);
-      document.getElementById("sideAvatar").src = avatar;
-      document.getElementById("sideName").textContent = currentUser.name;
-      document.getElementById("sideDistrict").textContent = currentUser.district;
-      document.getElementById("sideBio").textContent = currentUser.bio || "Membro da comunidade Nampula Friends.";
-
-      document.getElementById("profileAvatar").src = avatar;
-      document.getElementById("profileDisplayName").textContent = currentUser.name;
-      document.getElementById("profileDisplayDistrict").textContent = currentUser.district;
-      document.getElementById("editName").value = currentUser.name;
-      document.getElementById("editDistrict").value = currentUser.district;
-      document.getElementById("editBio").value = currentUser.bio || "";
-    }
-
-    function switchTab(tab) {
-      document.querySelectorAll("#mainNav .pill-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.tab === tab);
-      });
-      ["feed", "live", "chat", "profile"].forEach(name => {
-        document.getElementById("tab-" + name).classList.toggle("hidden", name !== tab);
-      });
-    }
-
-    function seedInitialPosts() {
-      if (posts.length > 0) return;
-      posts = [
-        {
-          id: crypto.randomUUID(),
-          author: "Equipa Nampula Friends",
-          district: "Nampula (Cidade/Distrito)",
-          avatar: fallbackAvatar("NF"),
-          text: "Bem-vindos ao novo Nampula Friends! 🇲🇿 Agora podes partilhar fotos, vídeos, fazer live e enviar notas de voz em todos os 23 distritos.",
-          mediaType: null,
-          mediaUrl: null,
-          likes: 12,
-          createdAt: new Date().toISOString()
-        }
-      ];
-      localStorage.setItem(STORAGE_KEYS.posts, JSON.stringify(posts));
-    }
-
-    function renderPosts() {
-      const filter = document.getElementById("districtFilter").value || "ALL";
-      const box = document.getElementById("postsContainer");
-      const list = filter === "ALL" ? posts : posts.filter(p => p.district === filter);
-
-      if (list.length === 0) {
-        box.innerHTML = `<div class="card"><p class="muted">Ainda não há publicações neste distrito. Sê o primeiro a partilhar!</p></div>`;
-        return;
-      }
-
-      box.innerHTML = list.map(p => `
-        <article class="card">
-          <div class="row-between">
-            <div class="row">
-              <img class="avatar" src="${p.avatar || fallbackAvatar(p.author)}" alt="${p.author}" />
-              <div>
-                <div style="font-weight:800;">${escapeHtml(p.author)}</div>
-                <div class="muted">${escapeHtml(p.district)} • ${new Date(p.createdAt).toLocaleString("pt-MZ", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "short" })}</div>
-              </div>
-            </div>
-            <span class="tag">${escapeHtml(p.district)}</span>
-          </div>
-
-          <p style="margin:12px 0 0;white-space:pre-wrap;">${escapeHtml(p.text)}</p>
-
-          ${p.mediaType === "image" && p.mediaUrl ? `<div class="media-box"><img src="${p.mediaUrl}" alt="Foto do post" /></div>` : ""}
-          ${p.mediaType === "video" && p.mediaUrl ? `<div class="media-box"><video src="${p.mediaUrl}" controls playsinline></video></div>` : ""}
-
-          <div class="post-actions">
-            <button class="btn btn-soft btn-sm" onclick="likePost('${p.id}')">❤️ ${p.likes || 0}</button>
-            <button class="btn btn-soft btn-sm" onclick="sharePost('${p.id}')">🔗 Compartilhar</button>
-            <button class="btn btn-soft btn-sm" onclick="switchTab('chat')">💬 Conversar</button>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    function escapeHtml(str = "") {
-      return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-    }
-
-    function likePost(id) {
-      const p = posts.find(x => x.id === id);
-      if (!p) return;
-      p.likes = (p.likes || 0) + 1;
-      localStorage.setItem(STORAGE_KEYS.posts, JSON.stringify(posts));
-      renderPosts();
-    }
-
-    async function sharePost(id) {
-      const p = posts.find(x => x.id === id);
-      if (!p) return;
-      const text = `${p.author} (${p.district}): ${p.text}\n${location.href}`;
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: "Nampula Friends", text, url: location.href });
-          toast("Post compartilhado!");
-          return;
-        } catch (_) {}
-      }
-      await navigator.clipboard?.writeText(text);
-      toast("Link e texto do post copiados para compartilhar!");
-    }
-
-    function renderChat() {
-      const box = document.getElementById("chatList");
-      box.innerHTML = chatMessages.map(m => `
-        <div class="msg ${m.author === currentUser?.name ? "mine" : ""}">
-          <div style="font-size:0.78rem;font-weight:700;">${escapeHtml(m.author)} <span class="muted">(${escapeHtml(m.district)})</span></div>
-          ${m.text ? `<div style="margin-top:4px;">${escapeHtml(m.text)}</div>` : ""}
-          ${m.audioUrl ? `<audio controls src="${m.audioUrl}"></audio>` : ""}
-        </div>
-      `).join("") || `<div class="muted">Sem mensagens ainda. Começa a conversa!</div>`;
-      box.scrollTop = box.scrollHeight;
-    }
-
-    function renderLiveChat() {
-      const box = document.getElementById("liveChatList");
-      box.innerHTML = liveMessages.map(m => `
-        <div class="msg">
-          <div style="font-size:0.78rem;font-weight:700;">${escapeHtml(m.author)}</div>
-          <div>${escapeHtml(m.text)}</div>
-        </div>
-      `).join("") || `<div class="muted">Nenhum comentário na live ainda.</div>`;
-      box.scrollTop = box.scrollHeight;
-    }
-
-    // Eventos
-    document.querySelectorAll("#mainNav .pill-btn").forEach(btn => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
-
-    document.getElementById("regPhoto").addEventListener("change", e => {
-      readFileAsDataUrl(e.target.files[0], url => {
-        tempRegPhoto = url;
-        document.getElementById("regPhotoPreview").src = url;
-      });
-    });
-
-    document.getElementById("registerForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const name = document.getElementById("regName").value.trim();
-      const district = document.getElementById("regDistrict").value;
-      const bio = document.getElementById("regBio").value.trim();
-      if (!name || !district) return;
-
-      currentUser = {
-        name,
-        district,
-        bio,
-        photo: tempRegPhoto || fallbackAvatar(name)
-      };
-      localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(currentUser));
-      syncUserUI();
-      renderPosts();
-      renderChat();
-      toast("Bem-vindo ao Nampula Friends!");
-    });
-
-    document.getElementById("districtFilter").addEventListener("change", renderPosts);
-
-    document.getElementById("postPhotoInput").addEventListener("change", e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      readFileAsDataUrl(file, url => {
-        draftMedia = { type: "image", dataUrl: url };
-        const box = document.getElementById("postMediaPreview");
-        box.classList.remove("hidden");
-        box.innerHTML = `<img src="${url}" alt="Pré-visualização" />`;
-      });
-    });
-
-    document.getElementById("postVideoInput").addEventListener("change", e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      readFileAsDataUrl(file, url => {
-        draftMedia = { type: "video", dataUrl: url };
-        const box = document.getElementById("postMediaPreview");
-        box.classList.remove("hidden");
-        box.innerHTML = `<video src="${url}" controls playsinline></video>`;
-      });
-    });
-
-    document.getElementById("clearMediaBtn").addEventListener("click", () => {
-      draftMedia = { type: null, dataUrl: null };
-      document.getElementById("postPhotoInput").value = "";
-      document.getElementById("postVideoInput").value = "";
-      const box = document.getElementById("postMediaPreview");
-      box.classList.add("hidden");
-      box.innerHTML = "";
-    });
-
-    document.getElementById("publishPostBtn").addEventListener("click", () => {
-      const text = document.getElementById("postText").value.trim();
-      if (!text && !draftMedia.dataUrl) {
-        toast("Escreve algo ou adiciona foto/vídeo.");
-        return;
-      }
-      posts.unshift({
-        id: crypto.randomUUID(),
-        author: currentUser.name,
-        district: currentUser.district,
-        avatar: currentUser.photo,
-        text,
-        mediaType: draftMedia.type,
-        mediaUrl: draftMedia.dataUrl,
-        likes: 0,
-        createdAt: new Date().toISOString()
-      });
-      localStorage.setItem(STORAGE_KEYS.posts, JSON.stringify(posts));
-      document.getElementById("postText").value = "";
-      document.getElementById("clearMediaBtn").click();
-      renderPosts();
-      toast("Publicação enviada!");
-    });
-
-    // Live
-    document.getElementById("startLiveBtn").addEventListener("click", async () => {
-      try {
-        liveStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-        const vid = document.getElementById("liveVideo");
-        vid.srcObject = liveStream;
-        document.getElementById("liveBadge").className = "live-pill";
-        document.getElementById("liveBadge").textContent = "AO VIVO";
-        document.getElementById("startLiveBtn").classList.add("hidden");
-        document.getElementById("stopLiveBtn").classList.remove("hidden");
-        document.getElementById("liveViewers").textContent = `${Math.floor(Math.random() * 25) + 3} espectadores`;
-        toast("Live iniciada!");
-      } catch (err) {
-        toast("Não foi possível aceder à câmara/microfone.");
-      }
-    });
-
-    document.getElementById("stopLiveBtn").addEventListener("click", () => {
-      if (liveStream) {
-        liveStream.getTracks().forEach(t => t.stop());
-        liveStream = null;
-      }
-      document.getElementById("liveVideo").srcObject = null;
-      document.getElementById("liveBadge").className = "tag";
-      document.getElementById("liveBadge").textContent = "OFFLINE";
-      document.getElementById("startLiveBtn").classList.remove("hidden");
-      document.getElementById("stopLiveBtn").classList.add("hidden");
-      document.getElementById("liveViewers").textContent = "0 espectadores";
-      toast("Live encerrada.");
-    });
-
-    document.getElementById("sendLiveChatBtn").addEventListener("click", () => {
-      const inp = document.getElementById("liveChatInput");
-      const text = inp.value.trim();
-      if (!text) return;
-      liveMessages.push({ author: currentUser.name, text });
-      localStorage.setItem(STORAGE_KEYS.liveChat, JSON.stringify(liveMessages));
-      inp.value = "";
-      renderLiveChat();
-    });
-
-    // Chat + Voz
-    document.getElementById("sendChatBtn").addEventListener("click", () => {
-      const inp = document.getElementById("chatInput");
-      const text = inp.value.trim();
-      if (!text) return;
-      chatMessages.push({
-        author: currentUser.name,
-        district: currentUser.district,
-        text,
-        audioUrl: null
-      });
-      localStorage.setItem(STORAGE_KEYS.chat, JSON.stringify(chatMessages));
-      inp.value = "";
-      renderChat();
-    });
-
-    document.getElementById("recordBtn").addEventListener("click", async () => {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        audioChunks = [];
-        mediaRecorder = new MediaRecorder(stream);
-        mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
-        mediaRecorder.onstop = () => {
-          stream.getTracks().forEach(t => t.stop());
-          const blob = new Blob(audioChunks, { type: "audio/webm" });
-          const reader = new FileReader();
-          reader.onload = () => {
-            chatMessages.push({
-              author: currentUser.name,
-              district: currentUser.district,
-              text: "🎙️ Mensagem de voz",
-              audioUrl: reader.result
-            });
-            localStorage.setItem(STORAGE_KEYS.chat, JSON.stringify(chatMessages));
-            renderChat();
-            toast("Áudio enviado!");
-          };
-          reader.readAsDataURL(blob);
-        };
-        mediaRecorder.start();
-        document.getElementById("recordBtn").classList.add("hidden");
-        document.getElementById("stopRecordBtn").classList.remove("hidden");
-        document.getElementById("recordStatus").textContent = "A gravar...";
-      } catch (err) {
-        toast("Permissão de microfone negada.");
-      }
-    });
-
-    document.getElementById("stopRecordBtn").addEventListener("click", () => {
-      if (mediaRecorder && mediaRecorder.state !== "inactive") {
-        mediaRecorder.stop();
-      }
-      document.getElementById("stopRecordBtn").classList.add("hidden");
-      document.getElementById("recordBtn").classList.remove("hidden");
-      document.getElementById("recordStatus").textContent = "";
-    });
-
-    // Perfil
-    document.getElementById("editPhoto").addEventListener("change", e => {
-      readFileAsDataUrl(e.target.files[0], url => {
-        currentUser.photo = url;
-        document.getElementById("profileAvatar").src = url;
-      });
-    });
-
-    document.getElementById("saveProfileBtn").addEventListener("click", () => {
-      currentUser.name = document.getElementById("editName").value.trim() || currentUser.name;
-      currentUser.district = document.getElementById("editDistrict").value;
-      currentUser.bio = document.getElementById("editBio").value.trim();
-      localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(currentUser));
-      syncUserUI();
-      renderPosts();
-      toast("Perfil atualizado!");
-    });
-
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEYS.user);
-      currentUser = null;
-      syncUserUI();
-    });
-
-    // Inicialização
-    populateDistrictSelects();
-    renderEmojiBar("postEmojis", "postText");
-    renderEmojiBar("chatEmojis", "chatInput");
-    seedInitialPosts();
-    syncUserUI();
-    renderPosts();
-    renderChat();
-    renderLiveChat();
-  </script>
-</body>
-</html>
+    functio
