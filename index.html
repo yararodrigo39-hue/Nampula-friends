@@ -46,189 +46,126 @@
     }
     .gate-card {
       width: 100%;
-      max-width: 430px;
+      max-width: 450px;
       background: var(--surface);
       border-radius: 18px;
       box-shadow: 0 16px 38px rgba(9, 61, 112, 0.24);
       padding: 24px;
       border-top: 5px solid var(--gold);
     }
-    .gate-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
+    .gate-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
     .logo {
       width: 44px; height: 44px; border-radius: 50%;
       object-fit: cover; border: 2px solid var(--gold);
       background: var(--surface-2); flex-shrink: 0;
     }
     .gate-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--surface-2);
-      padding: 4px;
-      border-radius: 10px;
-      margin-bottom: 14px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      background: var(--surface-2); padding: 4px; border-radius: 10px; margin-bottom: 14px;
     }
     .gate-switch button {
-      border: none;
-      background: transparent;
-      padding: 9px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--muted);
+      border: none; background: transparent; padding: 9px; border-radius: 8px;
+      font-weight: 700; cursor: pointer; color: var(--muted);
     }
     .gate-switch button.active {
       background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff;
-      box-shadow: 0 2px 6px rgba(9, 61, 112, 0.2);
+      color: #fff; box-shadow: 0 2px 6px rgba(9, 61, 112, 0.2);
     }
     .feedback {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      background: #e6f4ea;
-      color: #137333;
-      border: 1px solid #b7e1cd;
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      font-size: 0.88rem; font-weight: 600;
+      background: #e6f4ea; color: #137333; border: 1px solid #b7e1cd;
     }
-    .feedback.error {
-      background: #fce8e6;
-      color: #a50e0e;
-      border-color: #f6aea9;
-    }
+    .feedback.error { background: #fce8e6; color: #a50e0e; border-color: #f6aea9; }
     .sms-box {
-      background: var(--gold-soft);
-      border: 1px solid rgba(217, 138, 28, 0.45);
-      color: #6f4000;
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 10px;
-      font-size: 0.9rem;
+      background: var(--gold-soft); border: 1px solid rgba(217, 138, 28, 0.45);
+      color: #6f4000; border-radius: 12px; padding: 12px; margin-top: 10px; font-size: 0.9rem;
     }
     .otp-code {
-      font-size: 1.35rem;
-      font-weight: 900;
-      letter-spacing: 0.22em;
-      color: var(--primary-dark);
-      margin-top: 4px;
+      font-size: 1.35rem; font-weight: 900; letter-spacing: 0.22em;
+      color: var(--primary-dark); margin-top: 4px;
     }
 
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
+      position: sticky; top: 0; z-index: 50;
       background: linear-gradient(90deg, var(--primary-dark) 0%, var(--primary) 55%, var(--accent) 100%);
-      color: #fff;
-      border-bottom: 3px solid var(--gold);
+      color: #fff; border-bottom: 3px solid var(--gold);
       box-shadow: 0 2px 10px rgba(9, 61, 112, 0.18);
     }
     .topbar .muted { color: rgba(255, 255, 255, 0.85); }
     .topbar-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 8px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      max-width: 1320px; margin: 0 auto; padding: 8px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
     .nav-tabs { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
     .nav-tab {
       border: none; background: transparent; color: rgba(255, 255, 255, 0.88);
-      font-weight: 700; font-size: 0.9rem; padding: 9px 12px;
-      border-radius: 10px; cursor: pointer;
+      font-weight: 700; font-size: 0.9rem; padding: 9px 12px; border-radius: 10px; cursor: pointer;
     }
     .nav-tab:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
     .nav-tab.active { color: var(--ink); background: var(--gold); }
 
     .layout {
-      max-width: 1320px;
-      margin: 16px auto 70px;
-      padding: 0 12px;
-      display: grid;
-      grid-template-columns: 260px minmax(0, 1fr) 280px;
-      gap: 16px;
-      align-items: start;
+      max-width: 1320px; margin: 16px auto 70px; padding: 0 12px;
+      display: grid; grid-template-columns: 260px minmax(0, 1fr) 280px; gap: 16px; align-items: start;
     }
-    @media (max-width: 1040px) {
-      .layout { grid-template-columns: 1fr; }
-      .col-left, .col-right { display: none; }
-    }
+    @media (max-width: 1040px) { .layout { grid-template-columns: 1fr; } .col-left, .col-right { display: none; } }
 
     .card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 14px;
-      margin-bottom: 14px;
-      border: 1px solid var(--line);
+      background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 14px; margin-bottom: 14px; border: 1px solid var(--line);
     }
     .avatar {
-      width: 40px; height: 40px; border-radius: 50%;
-      object-fit: cover; background: var(--surface-2); flex-shrink: 0;
-      border: 2px solid var(--accent);
+      width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+      background: var(--surface-2); flex-shrink: 0; border: 2px solid var(--accent);
     }
     .avatar-lg { width: 86px; height: 86px; border: 3px solid var(--gold); }
     .pill {
       display: inline-block; background: var(--gold-soft); color: #8c5200;
-      border: 1px solid rgba(217, 138, 28, 0.35);
-      font-size: 0.76rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      border: 1px solid rgba(217, 138, 28, 0.35); font-size: 0.76rem; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px;
     }
 
     label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin: 10px 0 4px; }
     input, select, textarea {
       width: 100%; border: 1px solid var(--line); border-radius: 10px;
-      padding: 10px 12px; font-family: inherit; font-size: 0.94rem; background: var(--surface);
-      color: var(--ink);
+      padding: 10px 12px; font-family: inherit; font-size: 0.94rem; background: var(--surface); color: var(--ink);
     }
     textarea { min-height: 74px; resize: vertical; }
 
     .btn {
-      border: none; border-radius: 10px; padding: 10px 13px;
-      font-weight: 700; font-size: 0.9rem; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: none; border-radius: 10px; padding: 10px 13px; font-weight: 700; font-size: 0.9rem;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff;
-    }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; }
     .btn-soft { background: var(--surface-2); color: var(--ink); }
     .btn-live { background: var(--live); color: #fff; }
     .btn-sm { padding: 6px 10px; font-size: 0.82rem; border-radius: 8px; }
 
     .emoji-row { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 8px; }
-    .emoji-chip {
-      border: 1px solid var(--line); background: var(--surface-2);
-      border-radius: 8px; padding: 4px 7px; cursor: pointer;
-    }
+    .emoji-chip { border: 1px solid var(--line); background: var(--surface-2); border-radius: 8px; padding: 4px 7px; cursor: pointer; }
     .media-frame { margin-top: 10px; border-radius: 10px; overflow: hidden; background: #091826; }
     .media-frame img, .media-frame video { width: 100%; max-height: 430px; object-fit: cover; display: block; }
 
     .reaction-bar {
       display: flex; gap: 4px; flex-wrap: wrap;
-      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-      padding: 6px 0; margin-top: 10px;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 6px 0; margin-top: 10px;
     }
     .react-btn {
-      flex: 1; min-width: 60px; border: none; background: transparent;
-      padding: 7px 6px; border-radius: 8px; font-weight: 700; font-size: 0.84rem;
-      cursor: pointer; color: var(--muted);
+      flex: 1; min-width: 60px; border: none; background: transparent; padding: 7px 6px;
+      border-radius: 8px; font-weight: 700; font-size: 0.84rem; cursor: pointer; color: var(--muted);
     }
     .comments-box { margin-top: 10px; display: flex; flex-direction: column; gap: 7px; }
     .comment-item { background: var(--surface-2); border-radius: 10px; padding: 8px 10px; font-size: 0.88rem; }
 
-    .messenger-grid {
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 12px;
-      min-height: 460px;
+    .saved-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px;
     }
+    .saved-grid img {
+      width: 100%; height: 110px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line);
+    }
+
+    .messenger-grid { display: grid; grid-template-columns: 240px 1fr; gap: 12px; min-height: 460px; }
     @media (max-width: 720px) { .messenger-grid { grid-template-columns: 1fr; } }
     .thread-list { border-right: 1px solid var(--line); padding-right: 10px; display: flex; flex-direction: column; gap: 6px; }
     .thread-item { display: flex; align-items: center; gap: 9px; padding: 8px; border-radius: 10px; cursor: pointer; border: none; background: transparent; text-align: left; }
@@ -273,30 +210,52 @@
 
       <div id="gateFeedback" class="feedback hidden"></div>
 
-      <!-- Entrar (para quem já está registado) -->
+      <!-- Entrar -->
       <form id="loginForm" novalidate>
-        <label for="loginName">Nome</label>
-        <input id="loginName" type="text" placeholder="O teu nome" />
-
+        <label for="loginName">Nome completo ou @username</label>
+        <input id="loginName" type="text" placeholder="Ex.: @yara ou Yara Rodrigo" />
         <label for="loginPass">Palavra-passe</label>
         <input id="loginPass" type="password" placeholder="A tua palavra-passe" />
-
         <button class="btn btn-primary" type="submit" style="width:100%;margin-top:16px;">Entrar</button>
       </form>
 
-      <!-- Criar conta (Passo 1: Dados + Telemóvel + Distrito) -->
+      <!-- Criar conta (Passo 1: Todos os campos obrigatórios) -->
       <form id="signupForm" class="hidden" novalidate>
-        <label for="signupName">Nome</label>
-        <input id="signupName" type="text" placeholder="Ex.: Yara Rodrigo" />
+        <label for="signupFullName">Nome completo *</label>
+        <input id="signupFullName" type="text" placeholder="Ex.: Yara Rodrigo" />
 
-        <label for="signupPhone">Número de telemóvel</label>
+        <label for="signupUsername">Username (aparece no perfil) *</label>
+        <input id="signupUsername" type="text" placeholder="Ex.: yara_nampula" />
+
+        <label for="signupDistrict">Distrito da província de Nampula *</label>
+        <select id="signupDistrict"></select>
+
+        <label for="signupPhone">Número de telefone (código de validação) *</label>
         <input id="signupPhone" type="tel" placeholder="Ex.: +258 86 150 2734" />
 
-        <label for="signupPass">Palavra-passe</label>
-        <input id="signupPass" type="password" placeholder="Mínimo 4 caracteres" />
+        <label for="signupBirthYear">Ano de nascença *</label>
+        <input id="signupBirthYear" type="number" min="1920" max="2020" placeholder="Ex.: 2001" />
 
-        <label for="signupDistrict">Distrito da província de Nampula</label>
-        <select id="signupDistrict"></select>
+        <label for="signupGender">Gênero *</label>
+        <select id="signupGender">
+          <option value="">Seleciona...</option>
+          <option value="Masculino">Masculino</option>
+          <option value="Feminino">Feminino</option>
+          <option value="Outro">Outro</option>
+        </select>
+
+        <label for="signupMarital">Estado civil *</label>
+        <select id="signupMarital">
+          <option value="">Seleciona...</option>
+          <option value="Solteiro(a)">Solteiro(a)</option>
+          <option value="Casado(a)">Casado(a)</option>
+          <option value="União de facto">União de facto</option>
+          <option value="Divorciado(a)">Divorciado(a)</option>
+          <option value="Viúvo(a)">Viúvo(a)</option>
+        </select>
+
+        <label for="signupPass">Palavra-passe *</label>
+        <input id="signupPass" type="password" placeholder="Mínimo 4 caracteres" />
 
         <label for="signupPhoto">Foto de perfil (opcional)</label>
         <input id="signupPhoto" type="file" accept="image/*" />
@@ -311,10 +270,8 @@
           <div class="otp-code" id="simulatedOtpCode">------</div>
           <div class="muted" style="margin-top:4px;">(Simulação local para GitHub Pages.)</div>
         </div>
-
         <label for="verifyInput">Introduz o código de 6 dígitos</label>
         <input id="verifyInput" type="text" inputmode="numeric" maxlength="6" placeholder="000000" />
-
         <div class="row" style="margin-top:14px;">
           <button class="btn btn-primary" type="submit" style="flex:1;">Validar e concluir registo</button>
           <button class="btn btn-soft" type="button" id="backSignupBtn">Voltar</button>
@@ -343,6 +300,7 @@
           <button class="nav-tab" data-tab="amigos">Amigos</button>
           <button class="nav-tab" data-tab="grupos">Grupos</button>
           <button class="nav-tab" data-tab="videos">Vídeos</button>
+          <button class="nav-tab" data-tab="perfil">Perfil</button>
           <button class="btn btn-soft btn-sm" id="logoutBtn" type="button">Sair</button>
         </nav>
       </div>
@@ -354,11 +312,11 @@
           <div class="row">
             <img id="sideAvatar" class="avatar" alt="Perfil" />
             <div>
-              <div id="sideName" style="font-weight:800;"></div>
+              <div id="sideUsername" style="font-weight:800;"></div>
+              <div id="sideFullName" class="muted"></div>
               <span id="sideDistrict" class="pill"></span>
             </div>
           </div>
-          <div id="sidePhone" class="muted" style="margin-top:8px;"></div>
           <label style="margin-top:12px;">Filtrar por distrito</label>
           <select id="districtFilter"></select>
         </div>
@@ -371,8 +329,8 @@
               <img id="inicioAvatar" class="avatar avatar-lg" alt="Perfil" />
               <div>
                 <h2 id="inicioGreeting" style="margin:0;"></h2>
+                <div id="inicioFullName" class="muted"></div>
                 <span id="inicioDistrict" class="pill"></span>
-                <div class="muted" style="margin-top:4px;">Conta validada por telemóvel • 23 distritos de Nampula.</div>
               </div>
             </div>
             <div class="row" style="flex-wrap:wrap;">
@@ -380,6 +338,7 @@
               <button class="btn btn-soft btn-sm" onclick="openTab('papo')">Abrir Papo</button>
               <button class="btn btn-live btn-sm" onclick="openTab('live')">Fazer Live</button>
               <button class="btn btn-soft btn-sm" onclick="openTab('videos')">Ver Vídeos</button>
+              <button class="btn btn-soft btn-sm" onclick="openTab('perfil')">Meu Perfil</button>
             </div>
           </div>
         </div>
@@ -450,35 +409,4 @@
             </div>
             <div class="row" style="margin-top:10px;">
               <button class="btn btn-live" id="startLiveBtn" type="button">🔴 Iniciar Live</button>
-              <button class="btn btn-soft hidden" id="stopLiveBtn" type="button">⏹ Encerrar</button>
-            </div>
-          </div>
-        </div>
-
-        <div id="tab-amigos" class="hidden">
-          <div class="card"><h2 style="margin:0 0 10px;">Amigos de Nampula</h2><div id="friendsList" style="display:grid;gap:10px;"></div></div>
-        </div>
-
-        <div id="tab-grupos" class="hidden">
-          <div class="card"><h2 style="margin:0 0 10px;">Grupos</h2><div id="groupsList" style="display:flex;gap:8px;flex-wrap:wrap;"></div></div>
-        </div>
-
-        <div id="tab-videos" class="hidden">
-          <div class="card"><h2 style="margin:0 0 10px;">Vídeos</h2><div id="videosList"></div></div>
-        </div>
-      </section>
-
-      <aside class="col-right">
-        <div class="card">
-          <h3 style="margin:0 0 6px;">OTHUEELA WAMPHULA</h3>
-          <p class="muted" style="margin:0;">23 distritos de Nampula ligados num só espaço.</p>
-        </div>
-      </aside>
-    </main>
-  </div>
-
-  <div id="toast" class="toast"></div>
-
-  <script>
-    const LEGACY_KEYS = [
-      "ow_v1
+              <button cl
