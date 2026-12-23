@@ -39,8 +39,10 @@
 
     .gate-screen {
       min-height: 100vh;
-      display: grid;
-      place-items: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       padding: 20px;
       background: linear-gradient(135deg, var(--primary-dark) 0%, var(--accent) 65%, var(--gold) 140%);
     }
@@ -58,6 +60,28 @@
       width: 44px; height: 44px; border-radius: 50%;
       object-fit: cover; border: 2px solid var(--gold);
       background: var(--surface-2); flex-shrink: 0;
+    }
+    .gate-switch {
+      display: grid; grid-template-columns: 1fr 1fr;
+      background: var(--surface-2); padding: 4px; border-radius: 10px; margin-bottom: 14px;
+    }
+    .gate-switch button {
+      border: none; background: transparent; padding: 9px; border-radius: 8px;
+      font-weight: 700; cursor: pointer; color: var(--muted);
+    }
+    .gate-switch button.active {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff; box-shadow: 0 2px 6px rgba(9, 61, 112, 0.2);
+    }
+    .rules-box {
+      background: var(--surface-2);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: var(--ink);
+      margin-top: 10px;
+      line-height: 1.45;
     }
     .feedback {
       margin-top: 10px; padding: 10px 12px; border-radius: 10px;
@@ -88,13 +112,15 @@
     .nav-tabs { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
     .nav-tab {
       border: none; background: transparent; color: rgba(255, 255, 255, 0.88);
-      font-weight: 700; font-size: 0.9rem; padding: 9px 12px; border-radius: 10px; cursor: pointer;
+      font-weight: 700; font-size: 0.78rem; padding: 7px 10px; border-radius: 10px; cursor: pointer;
+      display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-width: 56px;
     }
+    .nav-tab .ico { font-size: 1.15rem; line-height: 1; }
     .nav-tab:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
     .nav-tab.active { color: var(--ink); background: var(--gold); }
 
     .layout {
-      max-width: 1320px; margin: 16px auto 70px; padding: 0 12px;
+      max-width: 1320px; margin: 16px auto 32px; padding: 0 12px;
       display: grid; grid-template-columns: 260px minmax(0, 1fr) 280px; gap: 16px; align-items: start;
     }
     @media (max-width: 1040px) { .layout { grid-template-columns: 1fr; } .col-left, .col-right { display: none; } }
@@ -135,6 +161,16 @@
     .media-frame { margin-top: 10px; border-radius: 10px; overflow: hidden; background: #091826; }
     .media-frame img, .media-frame video { width: 100%; max-height: 430px; object-fit: cover; display: block; }
 
+    .strip-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px;
+    }
+    .strip-item { position: relative; border-radius: 10px; overflow: hidden; background: #091826; height: 110px; cursor: pointer; }
+    .strip-item img, .strip-item video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .strip-badge {
+      position: absolute; bottom: 5px; left: 5px; background: rgba(9, 24, 38, 0.78);
+      color: #fff; font-size: 0.7rem; font-weight: 700; padding: 2px 6px; border-radius: 999px;
+    }
+
     .reaction-bar {
       display: flex; gap: 4px; flex-wrap: wrap;
       border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 6px 0; margin-top: 10px;
@@ -166,6 +202,17 @@
     .composer-pill { display: flex; align-items: center; gap: 6px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 5px 8px 5px 14px; }
     .composer-pill input { border: none; background: transparent; padding: 6px; outline: none; }
 
+    .site-footer {
+      text-align: center;
+      padding: 18px 14px 28px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .gate-screen .site-footer {
+      color: rgba(255, 255, 255, 0.92);
+      padding-bottom: 8px;
+    }
+
     .toast {
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
       background: var(--primary-dark); color: #fff; border: 1px solid var(--gold);
@@ -176,20 +223,34 @@
   </style>
 </head>
 <body>
-  <!-- ECRÃ INICIAL: APENAS CRIAR CONTA (REGISTADOS ENTRAM DIRECTAMENTE) -->
+  <!-- ECRÃ INICIAL: CRIAR (NOVOS) / ENTRAR (QUEM JÁ TEM CONTA) -->
   <section id="gateScreen" class="gate-screen">
     <div class="gate-card">
       <div class="gate-brand">
         <img class="logo" src="icon-ow.jpg" alt="OTHUEELA WAMPHULA" onerror="this.style.display='none'" />
         <div>
           <div style="font-weight:800;font-size:1.15rem;color:var(--primary-dark);">OTHUEELA WAMPHULA</div>
-          <div class="muted">Criar conta • 23 distritos de Nampula</div>
+          <div class="muted">Província de Nampula • 23 distritos</div>
         </div>
+      </div>
+
+      <div class="gate-switch">
+        <button type="button" id="showCreateBtn" class="active">Criar</button>
+        <button type="button" id="showEnterBtn">Entrar</button>
       </div>
 
       <div id="gateFeedback" class="feedback hidden"></div>
 
-      <!-- Criar conta (Passo 1: Todos os campos obrigatórios) -->
+      <!-- Entrar -->
+      <form id="loginForm" class="hidden" novalidate>
+        <label for="loginName">Nome completo ou @username</label>
+        <input id="loginName" type="text" placeholder="Ex.: @teacher_rodrigo" />
+        <label for="loginPass">Palavra-passe (9 dígitos: 7 letras + 2 números)</label>
+        <input id="loginPass" type="password" maxlength="9" placeholder="Ex.: Nampula24" />
+        <button class="btn btn-primary" type="submit" style="width:100%;margin-top:16px;">Entrar</button>
+      </form>
+
+      <!-- Criar conta -->
       <form id="signupForm" novalidate>
         <label for="signupFullName">Nome completo *</label>
         <input id="signupFullName" type="text" placeholder="Ex.: Rodrigues Tony Kuticha" />
@@ -224,16 +285,23 @@
           <option value="Viúvo(a)">Viúvo(a)</option>
         </select>
 
-        <label for="signupPass">Palavra-passe *</label>
-        <input id="signupPass" type="password" placeholder="Mínimo 4 caracteres" />
+        <label for="signupPass">Palavra-passe * (9 dígitos: 7 letras + 2 números)</label>
+        <input id="signupPass" type="password" maxlength="9" placeholder="Ex.: Nampula24" />
 
         <label for="signupPhoto">Foto de perfil (opcional)</label>
         <input id="signupPhoto" type="file" accept="image/*" />
 
-        <button class="btn btn-primary" type="submit" style="width:100%;margin-top:16px;">Criar conta e enviar código</button>
+        <div class="rules-box">
+          <strong>Regras do OTHUEELA WAMPHULA:</strong><br />
+          1) Palavra-passe obrigatória com <strong>9 dígitos: 7 letras e 2 números</strong>.<br />
+          2) Proibido insultos, discurso de ódio, fraude ou spam/links.<br />
+          3) <strong>Quem violar as regras é removido</strong> automaticamente.
+        </div>
+
+        <button class="btn btn-primary" type="submit" style="width:100%;margin-top:14px;">Criar conta e enviar código</button>
       </form>
 
-      <!-- Criar conta (Passo 2: Validar código SMS) -->
+      <!-- Validar código SMS -->
       <form id="verifyForm" class="hidden" novalidate>
         <div class="sms-box">
           <div>Código enviado para <strong id="verifyPhoneLabel"></strong>:</div>
@@ -248,6 +316,8 @@
         </div>
       </form>
     </div>
+
+    <footer class="site-footer">by Rodrigues Tony Kuticha</footer>
   </section>
 
   <!-- APLICAÇÃO -->
@@ -263,15 +333,15 @@
         </div>
 
         <nav class="nav-tabs" id="navTabs">
-          <button class="nav-tab active" data-tab="inicio">Início</button>
-          <button class="nav-tab" data-tab="feed">Feed</button>
-          <button class="nav-tab" data-tab="papo">Papo</button>
-          <button class="nav-tab" data-tab="live">Live</button>
-          <button class="nav-tab" data-tab="amigos">Amigos</button>
-          <button class="nav-tab" data-tab="grupos">Grupos</button>
-          <button class="nav-tab" data-tab="videos">Vídeos</button>
-          <button class="nav-tab" data-tab="perfil">Perfil</button>
-          <button class="btn btn-soft btn-sm" id="logoutBtn" type="button">Sair</button>
+          <button class="nav-tab active" data-tab="feed" title="Feed"><span class="ico">📰</span><span>Feed</span></button>
+          <button class="nav-tab" data-tab="inicio" title="Início"><span class="ico">🏠</span><span>Início</span></button>
+          <button class="nav-tab" data-tab="papo" title="Papo"><span class="ico">💬</span><span>Papo</span></button>
+          <button class="nav-tab" data-tab="live" title="Live"><span class="ico">🔴</span><span>Live</span></button>
+          <button class="nav-tab" data-tab="amigos" title="Amigos"><span class="ico">👥</span><span>Amigos</span></button>
+          <button class="nav-tab" data-tab="grupos" title="Grupos"><span class="ico">🏷️</span><span>Grupos</span></button>
+          <button class="nav-tab" data-tab="videos" title="Vídeos"><span class="ico">🎬</span><span>Vídeos</span></button>
+          <button class="nav-tab" data-tab="perfil" title="Perfil"><span class="ico">👤</span><span>Perfil</span></button>
+          <button class="btn btn-soft btn-sm" id="logoutBtn" type="button" title="Sair">Sair</button>
         </nav>
       </div>
     </header>
@@ -293,27 +363,16 @@
       </aside>
 
       <section>
-        <div id="tab-inicio">
+        <!-- FEED (ABRE PRIMEIRO AO ENTRAR) -->
+        <div id="tab-feed">
           <div class="card">
-            <div class="row" style="margin-bottom:12px;">
-              <img id="inicioAvatar" class="avatar avatar-lg" alt="Perfil" />
-              <div>
-                <h2 id="inicioGreeting" style="margin:0;"></h2>
-                <div id="inicioFullName" class="muted"></div>
-                <span id="inicioDistrict" class="pill"></span>
-              </div>
+            <div class="row-between" style="margin-bottom:8px;">
+              <strong>Fotos novas e vídeos recentes</strong>
+              <button class="btn btn-soft btn-sm" onclick="openTab('videos')">Ver todos os vídeos</button>
             </div>
-            <div class="row" style="flex-wrap:wrap;">
-              <button class="btn btn-primary btn-sm" onclick="openTab('feed')">Ir para Feed</button>
-              <button class="btn btn-soft btn-sm" onclick="openTab('papo')">Abrir Papo</button>
-              <button class="btn btn-live btn-sm" onclick="openTab('live')">Fazer Live</button>
-              <button class="btn btn-soft btn-sm" onclick="openTab('videos')">Ver Vídeos</button>
-              <button class="btn btn-soft btn-sm" onclick="openTab('perfil')">Meu Perfil</button>
-            </div>
+            <div id="mediaStrip" class="strip-grid"></div>
           </div>
-        </div>
 
-        <div id="tab-feed" class="hidden">
           <div class="card">
             <div class="row">
               <img id="composerAvatar" class="avatar" alt="Eu" />
@@ -336,9 +395,31 @@
           <div id="feedList"></div>
         </div>
 
+        <!-- INÍCIO -->
+        <div id="tab-inicio" class="hidden">
+          <div class="card">
+            <div class="row" style="margin-bottom:12px;">
+              <img id="inicioAvatar" class="avatar avatar-lg" alt="Perfil" />
+              <div>
+                <h2 id="inicioGreeting" style="margin:0;"></h2>
+                <div id="inicioFullName" class="muted"></div>
+                <span id="inicioDistrict" class="pill"></span>
+              </div>
+            </div>
+            <div class="row" style="flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" onclick="openTab('feed')">📰 Feed</button>
+              <button class="btn btn-soft btn-sm" onclick="openTab('papo')">💬 Papo</button>
+              <button class="btn btn-live btn-sm" onclick="openTab('live')">🔴 Live</button>
+              <button class="btn btn-soft btn-sm" onclick="openTab('videos')">🎬 Vídeos</button>
+              <button class="btn btn-soft btn-sm" onclick="openTab('perfil')">👤 Perfil</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAPO -->
         <div id="tab-papo" class="hidden">
           <div class="card">
-            <h2 style="margin:0 0 10px;">Papo</h2>
+            <h2 style="margin:0 0 10px;">💬 Papo</h2>
             <div class="messenger-grid">
               <div class="thread-list" id="threadList"></div>
               <div class="chat-panel">
@@ -367,10 +448,11 @@
           </div>
         </div>
 
+        <!-- LIVE -->
         <div id="tab-live" class="hidden">
           <div class="card">
             <div class="row-between">
-              <h2 style="margin:0;">Transmissão ao Vivo</h2>
+              <h2 style="margin:0;">🔴 Transmissão ao Vivo</h2>
               <span id="liveBadge" class="pill">OFFLINE</span>
             </div>
             <input id="liveTitle" placeholder="Título da tua live..." style="margin-top:10px;" />
@@ -384,35 +466,37 @@
           </div>
         </div>
 
+        <!-- AMIGOS -->
         <div id="tab-amigos" class="hidden">
           <div class="card">
-            <h2 style="margin:0 0 10px;">Amigos de Nampula</h2>
+            <h2 style="margin:0 0 10px;">👥 Amigos de Nampula</h2>
             <div id="friendsList" style="display:grid;gap:10px;"></div>
           </div>
         </div>
 
+        <!-- GRUPOS -->
         <div id="tab-grupos" class="hidden">
           <div class="card">
-            <h2 style="margin:0 0 10px;">Grupos</h2>
+            <h2 style="margin:0 0 10px;">🏷️ Grupos</h2>
             <div id="groupsList" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
           </div>
         </div>
 
+        <!-- VÍDEOS -->
         <div id="tab-videos" class="hidden">
           <div class="card">
-            <h2 style="margin:0 0 10px;">Vídeos</h2>
+            <h2 style="margin:0 0 10px;">🎬 Vídeos</h2>
             <div id="videosList"></div>
           </div>
         </div>
 
-        <!-- PERFIL (PRÓPRIO OU VISITADO) -->
+        <!-- PERFIL -->
         <div id="tab-perfil" class="hidden">
           <div class="card">
             <div class="row-between" style="margin-bottom:10px;">
-              <h2 id="profileModeTitle" style="margin:0;">Meu Perfil</h2>
+              <h2 id="profileModeTitle" style="margin:0;">👤 Meu Perfil</h2>
               <button class="btn btn-soft btn-sm hidden" id="backMyProfileBtn" type="button">Voltar ao meu perfil</button>
             </div>
-
             <div class="row">
               <img id="profilePhotoImg" class="avatar avatar-lg" alt="Foto de perfil" />
               <div>
@@ -421,17 +505,13 @@
                 <span id="profileDistrictPill" class="pill"></span>
               </div>
             </div>
-
             <div id="profileDetails" class="muted" style="margin-top:10px;line-height:1.7;"></div>
-
             <div id="ownerProfileControls" style="margin-top:12px;">
               <label for="updateAvatarInput">Atualizar foto de perfil (quantas vezes quiseres)</label>
               <input id="updateAvatarInput" type="file" accept="image/*" />
-
               <label for="saveGalleryInput">Guardar foto na minha galeria</label>
               <input id="saveGalleryInput" type="file" accept="image/*" />
             </div>
-
             <h3 style="margin:16px 0 6px;">Fotos guardadas</h3>
             <div id="profileGalleryGrid" class="saved-grid"></div>
           </div>
@@ -445,6 +525,8 @@
         </div>
       </aside>
     </main>
+
+    <footer class="site-footer">by Rodrigues Tony Kuticha</footer>
   </div>
 
   <div id="toast" class="toast"></div>
@@ -454,7 +536,9 @@
       "ow_v1_accounts", "ow_v1_session", "ow_v1_posts", "ow_v1_friends", "ow_v1_threads",
       "ow_v2_accounts", "ow_v2_session", "ow_v2_posts", "ow_v2_friends", "ow_v2_threads",
       "ow_v3_accounts", "ow_v3_session", "ow_v3_posts", "ow_v3_friends", "ow_v3_threads",
-      "ow_v4_accounts", "ow_v4_session", "ow_v4_posts", "ow_v4_friends", "ow_v4_threads"
+      "ow_v4_accounts", "ow_v4_session", "ow_v4_posts", "ow_v4_friends", "ow_v4_threads",
+      "ow_v5_accounts", "ow_v5_session", "ow_v5_posts", "ow_v5_friends", "ow_v5_threads",
+      "ow_v6_accounts", "ow_v6_session", "ow_v6_posts", "ow_v6_friends", "ow_v6_threads"
     ];
     LEGACY_KEYS.forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
 
@@ -466,6 +550,7 @@
     ];
     const GROUPS = ["Geral", "Comércio", "Estudantes", "Cultura"];
     const EMOJIS = ["👍", "❤️", "😂", "😮", "🔥", "🇲🇿", "👏", "🎉"];
+    const BANNED_TERMS = ["idiota", "burro", "estúpido", "merda", "burlas", "scam", "porno", "pornografia"];
     const CONTACTS = [
       { id: "amelia", fullName: "Amélia Mucavel", username: "amelia_nacala", district: "Nacala Porto", birthYear: 1998, gender: "Feminino", marital: "Solteiro(a)", phone: "+258 84 000 0001", gallery: [] },
       { id: "helder", fullName: "Hélder Nhantumbo", username: "helder_ilha", district: "Ilha de Moçambique", birthYear: 1995, gender: "Masculino", marital: "Casado(a)", phone: "+258 84 000 0002", gallery: [] },
@@ -473,11 +558,12 @@
     ];
 
     const KEYS = {
-      accounts: "ow_v5_accounts",
-      session: "ow_v5_session",
-      posts: "ow_v5_posts",
-      friends: "ow_v5_friends",
-      threads: "ow_v5_threads"
+      accounts: "ow_v7_accounts",
+      session: "ow_v7_session",
+      posts: "ow_v7_posts",
+      friends: "ow_v7_friends",
+      threads: "ow_v7_threads",
+      banned: "ow_v7_banned"
     };
 
     let mem = {};
@@ -491,6 +577,7 @@
     let posts = storeGet(KEYS.posts, []);
     let friends = storeGet(KEYS.friends, []);
     let threads = storeGet(KEYS.threads, {});
+    let banned = storeGet(KEYS.banned, []);
 
     let pendingSignup = null;
     let viewingUserKey = null;
@@ -504,11 +591,23 @@
     const esc = (s = "") => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     const normUser = (u) => String(u || "").replace(/^@+/, "").trim().toLowerCase();
     const hashPass = (p) => btoa(unescape(encodeURIComponent(p + "::othueela")));
+    const isValidPassword9 = (p) => {
+      if (typeof p !== "string" || p.length !== 9) return false;
+      const letters = (p.match(/[A-Za-zÀ-ÿ]/g) || []).length;
+      const digits = (p.match(/[0-9]/g) || []).length;
+      return letters === 7 && digits === 2;
+    };
+    const violatesContentRules = (txt = "") => {
+      const low = txt.toLowerCase();
+      if (BANNED_TERMS.some(t => low.includes(t))) return true;
+      if (/https?:\/\/\S+/i.test(txt) && /promo|gratis|ganha|clica/i.test(low)) return true;
+      return false;
+    };
     const toast = (m) => {
       const el = document.getElementById("toast");
       el.textContent = m; el.classList.add("show");
       clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.remove("show"), 2600);
+      toast._t = setTimeout(() => el.classList.remove("show"), 2800);
     };
     const setFeedback = (msg, isError = false) => {
       const el = document.getElementById("gateFeedback");
@@ -534,7 +633,26 @@
       storeSet(KEYS.posts, posts);
       storeSet(KEYS.friends, friends);
       storeSet(KEYS.threads, threads);
+      storeSet(KEYS.banned, banned);
       if (currentUser) storeSet(KEYS.session, currentUser);
+    }
+
+    function removeUserForRuleViolation(reason) {
+      if (!currentUser) return;
+      const u = normUser(currentUser.username);
+      const ph = currentUser.phone;
+      if (!banned.some(b => b.username === u || b.phone === ph)) {
+        banned.push({ username: u, phone: ph, reason, at: new Date().toISOString() });
+      }
+      accounts = accounts.filter(a => normUser(a.username) !== u);
+      posts = posts.filter(p => normUser(p.authorUsername) !== u);
+      currentUser = null;
+      viewingUserKey = null;
+      storeDel(KEYS.session);
+      saveData();
+      syncGate();
+      showGateMode("enter");
+      setFeedback(`Conta removida por violar as regras (${reason}).`, true);
     }
 
     function populateDistricts() {
@@ -551,7 +669,7 @@
         posts = [{
           id: makeId(), authorUsername: "othueela", authorFullName: "OTHUEELA WAMPHULA",
           district: "Nampula (Cidade/Distrito)", group: "Geral", avatar: avatarSvg("OW"),
-          text: "Bem-vindo ao OTHUEELA WAMPHULA! Conta validada por telemóvel e pronta para os 23 distritos. 🇲🇿",
+          text: "Bem-vindo ao OTHUEELA WAMPHULA! Veja todas as publicações, fotos novas e vídeos dos 23 distritos. 🇲🇿",
           mediaType: null, mediaUrl: null, reactions: { "👍": 4, "❤️": 2 }, comments: [], createdAt: new Date().toISOString()
         }];
       }
@@ -575,16 +693,17 @@
       document.getElementById("inicioGreeting").textContent = `Olá, @${currentUser.username}!`;
       document.getElementById("inicioFullName").textContent = currentUser.fullName;
       document.getElementById("inicioDistrict").textContent = currentUser.district;
-      renderProfile();
+      openTab("feed");
     }
 
     function openTab(tab) {
       if (tab === "perfil") viewingUserKey = null;
       document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-      ["inicio", "feed", "papo", "live", "amigos", "grupos", "videos", "perfil"].forEach(t => {
+      ["feed", "inicio", "papo", "live", "amigos", "grupos", "videos", "perfil"].forEach(t => {
         document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
       });
       if (tab === "perfil") renderProfile();
+      if (tab === "feed") { renderMediaStrip(); renderFeed(); }
     }
 
     function visitProfile(usernameOrId) {
@@ -606,7 +725,7 @@
     function renderProfile() {
       if (!currentUser) return;
       const { person, isOwner } = resolveProfileTarget();
-      document.getElementById("profileModeTitle").textContent = isOwner ? "Meu Perfil" : `Perfil de @${person.username}`;
+      document.getElementById("profileModeTitle").textContent = isOwner ? "👤 Meu Perfil" : `👤 Perfil de @${person.username}`;
       document.getElementById("backMyProfileBtn").classList.toggle("hidden", isOwner);
       document.getElementById("ownerProfileControls").classList.toggle("hidden", !isOwner);
       document.getElementById("profilePhotoImg").src = person.photo || avatarSvg(person.fullName);
@@ -632,14 +751,40 @@
         : `<div class="muted">Sem fotos guardadas ainda.</div>`;
     }
 
-    function showGateStep(step) {
+    function showGateMode(mode) {
       clearFeedback();
-      document.getElementById("signupForm").classList.toggle("hidden", step !== "signup");
-      document.getElementById("verifyForm").classList.toggle("hidden", step !== "verify");
+      document.getElementById("showCreateBtn").classList.toggle("active", mode === "create");
+      document.getElementById("showEnterBtn").classList.toggle("active", mode === "enter");
+      document.getElementById("signupForm").classList.toggle("hidden", mode !== "create");
+      document.getElementById("loginForm").classList.toggle("hidden", mode !== "enter");
+      document.getElementById("verifyForm").classList.toggle("hidden", mode !== "verify");
     }
 
-    document.getElementById("backSignupBtn").addEventListener("click", () => showGateStep("signup"));
+    document.getElementById("showCreateBtn").addEventListener("click", () => showGateMode("create"));
+    document.getElementById("showEnterBtn").addEventListener("click", () => showGateMode("enter"));
+    document.getElementById("backSignupBtn").addEventListener("click", () => showGateMode("create"));
     document.getElementById("backMyProfileBtn").addEventListener("click", () => { viewingUserKey = null; renderProfile(); });
+
+    document.getElementById("loginForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const idInput = document.getElementById("loginName").value.trim().toLowerCase();
+      const rawPass = document.getElementById("loginPass").value;
+      if (banned.some(b => b.username === normUser(idInput))) {
+        return setFeedback("Esta conta foi removida por violar as regras.", true);
+      }
+      if (!isValidPassword9(rawPass)) {
+        return setFeedback("Palavra-passe inválida: deve ter 9 dígitos (7 letras e 2 números).", true);
+      }
+      const passHash = hashPass(rawPass);
+      const found = accounts.find(a =>
+        (a.fullName.toLowerCase() === idInput || normUser(a.username) === normUser(idInput)) && a.passHash === passHash
+      );
+      if (!found) return setFeedback("Nome/username ou palavra-passe incorretos.", true);
+      currentUser = found;
+      viewingUserKey = null;
+      storeSet(KEYS.session, currentUser);
+      syncGate(); renderVideos(); renderFriends(); renderGroups(); renderPapo();
+    });
 
     document.getElementById("signupForm").addEventListener("submit", e => {
       e.preventDefault();
@@ -653,6 +798,9 @@
       const pass = document.getElementById("signupPass").value;
       const file = document.getElementById("signupPhoto").files[0];
 
+      if (banned.some(b => b.username === username || b.phone === phone)) {
+        return setFeedback("Registo bloqueado: conta anteriormente removida por violar as regras.", true);
+      }
       if (!fullName) return setFeedback("O nome completo é obrigatório.", true);
       if (!/^[a-z0-9._]{3,20}$/.test(username)) return setFeedback("Username obrigatório (3-20 letras, números, . ou _).", true);
       if (!district) return setFeedback("Escolhe o distrito da província de Nampula.", true);
@@ -661,7 +809,14 @@
       if (!yearNum || yearNum < 1920 || yearNum > 2020) return setFeedback("Ano de nascença obrigatório e válido.", true);
       if (!gender) return setFeedback("O gênero é obrigatório.", true);
       if (!marital) return setFeedback("O estado civil é obrigatório.", true);
-      if (pass.length < 4) return setFeedback("A palavra-passe deve ter pelo menos 4 caracteres.", true);
+      if (!isValidPassword9(pass)) {
+        return setFeedback("A palavra-passe deve conter exatamente 9 dígitos: 7 letras e 2 números.", true);
+      }
+      if (violatesContentRules(fullName) || violatesContentRules(username)) {
+        banned.push({ username, phone, reason: "Nome/username fora das regras", at: new Date().toISOString() });
+        saveData();
+        return setFeedback("Registo bloqueado e removido por violar as regras.", true);
+      }
 
       const finish = (photo) => {
         const code = String(Math.floor(100000 + Math.random() * 900000));
@@ -672,30 +827,23 @@
         document.getElementById("verifyPhoneLabel").textContent = phone;
         document.getElementById("simulatedOtpCode").textContent = code;
         document.getElementById("verifyInput").value = "";
-        showGateStep("verify");
-        setFeedback("Código enviado. Valida para concluir a criação da conta.");
+        showGateMode("verify");
+        setFeedback("Código enviado. Valida para entrar no Feed.");
       };
       if (file) readFile(file, finish); else finish(null);
     });
 
     document.getElementById("verifyForm").addEventListener("submit", e => {
       e.preventDefault();
-      if (!pendingSignup) return showGateStep("signup");
+      if (!pendingSignup) return showGateMode("create");
       const entered = document.getElementById("verifyInput").value.trim();
       if (entered !== pendingSignup.code) return setFeedback("Código incorreto. Confere o código mostrado.", true);
 
       const acc = {
-        fullName: pendingSignup.fullName,
-        username: pendingSignup.username,
-        district: pendingSignup.district,
-        phone: pendingSignup.phone,
-        birthYear: pendingSignup.birthYear,
-        gender: pendingSignup.gender,
-        marital: pendingSignup.marital,
-        passHash: pendingSignup.passHash,
-        photo: pendingSignup.photo,
-        gallery: pendingSignup.gallery || [],
-        verified: true
+        fullName: pendingSignup.fullName, username: pendingSignup.username, district: pendingSignup.district,
+        phone: pendingSignup.phone, birthYear: pendingSignup.birthYear, gender: pendingSignup.gender,
+        marital: pendingSignup.marital, passHash: pendingSignup.passHash, photo: pendingSignup.photo,
+        gallery: pendingSignup.gallery || [], verified: true
       };
       accounts = accounts.filter(a => normUser(a.username) !== normUser(acc.username));
       accounts.push(acc);
@@ -703,8 +851,8 @@
       pendingSignup = null;
       saveData();
       syncGate();
-      renderFeed(); renderVideos(); renderFriends(); renderGroups(); renderPapo();
-      toast("Conta criada! Bem-vindo ao OTHUEELA WAMPHULA.");
+      renderVideos(); renderFriends(); renderGroups(); renderPapo();
+      toast("Conta criada! Bem-vindo ao Feed.");
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
@@ -712,7 +860,7 @@
       currentUser = null;
       viewingUserKey = null;
       syncGate();
-      showGateStep("signup");
+      showGateMode("enter");
     });
 
     document.getElementById("updateAvatarInput").addEventListener("change", e => readFile(e.target.files[0], url => {
@@ -731,6 +879,19 @@
       if (idx >= 0) accounts[idx].gallery = currentUser.gallery;
       saveData(); renderProfile(); toast("Foto guardada no perfil!");
     }));
+
+    function renderMediaStrip() {
+      const mediaPosts = posts.filter(p => p.mediaType === "image" || p.mediaType === "video").slice(0, 6);
+      const box = document.getElementById("mediaStrip");
+      box.innerHTML = mediaPosts.length
+        ? mediaPosts.map(m => `
+            <div class="strip-item" onclick="openTab('${m.mediaType === "video" ? "videos" : "feed"}')">
+              ${m.mediaType === "video" ? `<video src="${m.mediaUrl}" muted playsinline></video>` : `<img src="${m.mediaUrl}" alt="" />`}
+              <span class="strip-badge">${m.mediaType === "video" ? "🎬 Vídeo" : "📷 Foto"}</span>
+            </div>
+          `).join("")
+        : `<div class="muted" style="grid-column:1/-1;">Ainda não há fotos novas nem vídeos. Publica o primeiro abaixo!</div>`;
+    }
 
     function renderFeed() {
       const dist = document.getElementById("districtFilter").value || "ALL";
@@ -835,12 +996,20 @@
     }
 
     function reactPost(id, em) { const p = posts.find(x => x.id === id); if (!p) return; p.reactions[em] = (p.reactions[em] || 0) + 1; saveData(); renderFeed(); }
-    function addComment(id) { const inp = document.getElementById("c-" + id); if (!inp.value.trim()) return; const p = posts.find(x => x.id === id); p.comments.push({ author: currentUser.username, text: inp.value.trim() }); saveData(); renderFeed(); }
+    function addComment(id) {
+      const inp = document.getElementById("c-" + id);
+      const txt = inp.value.trim();
+      if (!txt) return;
+      if (violatesContentRules(txt)) return removeUserForRuleViolation("comentário proibido");
+      const p = posts.find(x => x.id === id);
+      p.comments.push({ author: currentUser.username, text: txt });
+      saveData(); renderFeed();
+    }
     function toggleFriend(id) { friends = friends.includes(id) ? friends.filter(x => x !== id) : [...friends, id]; saveData(); renderFriends(); }
     function setGroup(g) { activeGroup = g; renderGroups(); renderFeed(); openTab("feed"); }
 
     document.querySelectorAll(".nav-tab").forEach(b => b.addEventListener("click", () => openTab(b.dataset.tab)));
-    document.getElementById("districtFilter").addEventListener("change", renderFeed);
+    document.getElementById("districtFilter").addEventListener("change", () => { renderMediaStrip(); renderFeed(); });
 
     document.getElementById("postPhoto").addEventListener("change", e => readFile(e.target.files[0], url => {
       if (!url) return; draftMedia = { type: "image", url };
@@ -853,6 +1022,7 @@
     document.getElementById("publishBtn").addEventListener("click", () => {
       const text = document.getElementById("postInput").value.trim();
       if (!text && !draftMedia.url) return toast("Escreve algo ou anexa foto/vídeo.");
+      if (violatesContentRules(text)) return removeUserForRuleViolation("publicação proibida");
       posts.unshift({
         id: makeId(), authorUsername: currentUser.username, authorFullName: currentUser.fullName,
         district: currentUser.district, group: document.getElementById("postGroup").value, avatar: currentUser.photo,
@@ -861,10 +1031,11 @@
       });
       document.getElementById("postInput").value = ""; draftMedia = { type: null, url: null };
       document.getElementById("draftPreview").classList.add("hidden");
-      saveData(); renderFeed(); renderVideos(); toast("Publicado!");
+      saveData(); renderMediaStrip(); renderFeed(); renderVideos(); toast("Publicado!");
     });
 
     const pushPapoMsg = (payload) => {
+      if (payload.text && violatesContentRules(payload.text)) return removeUserForRuleViolation("mensagem proibida");
       threads[activeThreadId] = threads[activeThreadId] || [];
       threads[activeThreadId].push({ sender: "@" + currentUser.username, mine: true, time: new Date().toLocaleTimeString("pt-MZ", { hour: "2-digit", minute: "2-digit" }), ...payload });
       saveData(); renderPapo();
@@ -906,7 +1077,7 @@
     renderEmojis("papoEmojis", "papoInput");
     seed();
     syncGate();
-    if (currentUser) { renderFeed(); renderVideos(); renderFriends(); renderGroups(); renderPapo(); }
+    if (currentUser) { renderMediaStrip(); renderFeed(); renderVideos(); renderFriends(); renderGroups(); renderPapo(); }
   </script>
 </body>
 </html>
