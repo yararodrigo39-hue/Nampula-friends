@@ -73,6 +73,26 @@
       background: linear-gradient(135deg, var(--primary), var(--accent));
       color: #fff; box-shadow: 0 2px 6px rgba(9, 61, 112, 0.2);
     }
+    .pass-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .pass-wrap input {
+      padding-right: 84px;
+    }
+    .pass-toggle {
+      position: absolute;
+      right: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--primary-dark);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
     .rules-box {
       background: var(--surface-2);
       border-left: 4px solid var(--gold);
@@ -223,7 +243,7 @@
   </style>
 </head>
 <body>
-  <!-- ECRÃ INICIAL: CRIAR (NOVOS) / ENTRAR (QUEM JÁ TEM CONTA) -->
+  <!-- ECRÃ INICIAL: ENTRAR PRIMEIRO / CRIAR CONTA DEPOIS -->
   <section id="gateScreen" class="gate-screen">
     <div class="gate-card">
       <div class="gate-brand">
@@ -235,23 +255,28 @@
       </div>
 
       <div class="gate-switch">
-        <button type="button" id="showCreateBtn" class="active">Criar</button>
-        <button type="button" id="showEnterBtn">Entrar</button>
+        <button type="button" id="showEnterBtn" class="active">Entrar</button>
+        <button type="button" id="showCreateBtn">Criar conta</button>
       </div>
 
       <div id="gateFeedback" class="feedback hidden"></div>
 
-      <!-- Entrar -->
-      <form id="loginForm" class="hidden" novalidate>
+      <!-- Entrar (primeiro) -->
+      <form id="loginForm" novalidate>
         <label for="loginName">Nome completo ou @username</label>
-        <input id="loginName" type="text" placeholder="Ex.: @teacher_rodrigo" />
-        <label for="loginPass">Palavra-passe (9 dígitos: 7 letras + 2 números)</label>
-        <input id="loginPass" type="password" maxlength="9" placeholder="Ex.: Nampula24" />
+        <input id="loginName" type="text" placeholder="Ex.: Rodrigues Tony Kuticha ou @teacher_rodrigo" />
+
+        <label for="loginPass">Palavra-passe</label>
+        <div class="pass-wrap">
+          <input id="loginPass" type="password" maxlength="9" placeholder="A tua palavra-passe" />
+          <button type="button" class="pass-toggle" data-target="loginPass">Mostrar</button>
+        </div>
+
         <button class="btn btn-primary" type="submit" style="width:100%;margin-top:16px;">Entrar</button>
       </form>
 
-      <!-- Criar conta -->
-      <form id="signupForm" novalidate>
+      <!-- Criar conta (depois) -->
+      <form id="signupForm" class="hidden" novalidate>
         <label for="signupFullName">Nome completo *</label>
         <input id="signupFullName" type="text" placeholder="Ex.: Rodrigues Tony Kuticha" />
 
@@ -285,8 +310,11 @@
           <option value="Viúvo(a)">Viúvo(a)</option>
         </select>
 
-        <label for="signupPass">Palavra-passe * (9 dígitos: 7 letras + 2 números)</label>
-        <input id="signupPass" type="password" maxlength="9" placeholder="Ex.: Nampula24" />
+        <label for="signupPass">Palavra-passe * (9 dígitos: 7 letras e 2 números)</label>
+        <div class="pass-wrap">
+          <input id="signupPass" type="password" maxlength="9" placeholder="Ex.: Nampula24" />
+          <button type="button" class="pass-toggle" data-target="signupPass">Mostrar</button>
+        </div>
 
         <label for="signupPhoto">Foto de perfil (opcional)</label>
         <input id="signupPhoto" type="file" accept="image/*" />
@@ -311,7 +339,7 @@
         <label for="verifyInput">Introduz o código de 6 dígitos</label>
         <input id="verifyInput" type="text" inputmode="numeric" maxlength="6" placeholder="000000" />
         <div class="row" style="margin-top:14px;">
-          <button class="btn btn-primary" type="submit" style="flex:1;">Validar e entrar</button>
+          <button class="btn btn-primary" type="submit" style="flex:1;">Validar e concluir registo</button>
           <button class="btn btn-soft" type="button" id="backSignupBtn">Voltar</button>
         </div>
       </form>
@@ -538,7 +566,8 @@
       "ow_v3_accounts", "ow_v3_session", "ow_v3_posts", "ow_v3_friends", "ow_v3_threads",
       "ow_v4_accounts", "ow_v4_session", "ow_v4_posts", "ow_v4_friends", "ow_v4_threads",
       "ow_v5_accounts", "ow_v5_session", "ow_v5_posts", "ow_v5_friends", "ow_v5_threads",
-      "ow_v6_accounts", "ow_v6_session", "ow_v6_posts", "ow_v6_friends", "ow_v6_threads"
+      "ow_v6_accounts", "ow_v6_session", "ow_v6_posts", "ow_v6_friends", "ow_v6_threads",
+      "ow_v7_accounts", "ow_v7_session", "ow_v7_posts", "ow_v7_friends", "ow_v7_threads", "ow_v7_banned"
     ];
     LEGACY_KEYS.forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
 
@@ -558,12 +587,12 @@
     ];
 
     const KEYS = {
-      accounts: "ow_v7_accounts",
-      session: "ow_v7_session",
-      posts: "ow_v7_posts",
-      friends: "ow_v7_friends",
-      threads: "ow_v7_threads",
-      banned: "ow_v7_banned"
+      accounts: "ow_v8_accounts",
+      session: "ow_v8_session",
+      posts: "ow_v8_posts",
+      friends: "ow_v8_friends",
+      threads: "ow_v8_threads",
+      banned: "ow_v8_banned"
     };
 
     let mem = {};
@@ -753,15 +782,25 @@
 
     function showGateMode(mode) {
       clearFeedback();
-      document.getElementById("showCreateBtn").classList.toggle("active", mode === "create");
       document.getElementById("showEnterBtn").classList.toggle("active", mode === "enter");
-      document.getElementById("signupForm").classList.toggle("hidden", mode !== "create");
+      document.getElementById("showCreateBtn").classList.toggle("active", mode === "create");
       document.getElementById("loginForm").classList.toggle("hidden", mode !== "enter");
+      document.getElementById("signupForm").classList.toggle("hidden", mode !== "create");
       document.getElementById("verifyForm").classList.toggle("hidden", mode !== "verify");
     }
 
-    document.getElementById("showCreateBtn").addEventListener("click", () => showGateMode("create"));
+    document.querySelectorAll(".pass-toggle").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const inp = document.getElementById(btn.dataset.target);
+        if (!inp) return;
+        const show = inp.type === "password";
+        inp.type = show ? "text" : "password";
+        btn.textContent = show ? "Ocultar" : "Mostrar";
+      });
+    });
+
     document.getElementById("showEnterBtn").addEventListener("click", () => showGateMode("enter"));
+    document.getElementById("showCreateBtn").addEventListener("click", () => showGateMode("create"));
     document.getElementById("backSignupBtn").addEventListener("click", () => showGateMode("create"));
     document.getElementById("backMyProfileBtn").addEventListener("click", () => { viewingUserKey = null; renderProfile(); });
 
@@ -769,6 +808,7 @@
       e.preventDefault();
       const idInput = document.getElementById("loginName").value.trim().toLowerCase();
       const rawPass = document.getElementById("loginPass").value;
+      if (!idInput) return setFeedback("Escreve o nome completo ou @username.", true);
       if (banned.some(b => b.username === normUser(idInput))) {
         return setFeedback("Esta conta foi removida por violar as regras.", true);
       }
@@ -828,7 +868,7 @@
         document.getElementById("simulatedOtpCode").textContent = code;
         document.getElementById("verifyInput").value = "";
         showGateMode("verify");
-        setFeedback("Código enviado. Valida para entrar no Feed.");
+        setFeedback("Código enviado. Valida para concluir o registo.");
       };
       if (file) readFile(file, finish); else finish(null);
     });
@@ -847,12 +887,16 @@
       };
       accounts = accounts.filter(a => normUser(a.username) !== normUser(acc.username));
       accounts.push(acc);
-      currentUser = acc;
       pendingSignup = null;
       saveData();
-      syncGate();
-      renderVideos(); renderFriends(); renderGroups(); renderPapo();
-      toast("Conta criada! Bem-vindo ao Feed.");
+
+      document.getElementById("signupForm").reset();
+      document.getElementById("verifyForm").reset();
+      document.getElementById("loginName").value = "@" + acc.username;
+      document.getElementById("loginPass").value = "";
+      showGateMode("enter");
+      setFeedback("Conta criada e validada! Agora entra com a tua palavra-passe.");
+      toast("Conta criada!");
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
