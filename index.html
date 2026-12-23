@@ -53,23 +53,11 @@
       padding: 24px;
       border-top: 5px solid var(--gold);
     }
-    .gate-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .gate-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
     .logo {
       width: 44px; height: 44px; border-radius: 50%;
       object-fit: cover; border: 2px solid var(--gold);
       background: var(--surface-2); flex-shrink: 0;
-    }
-    .gate-switch {
-      display: grid; grid-template-columns: 1fr 1fr;
-      background: var(--surface-2); padding: 4px; border-radius: 10px; margin-bottom: 14px;
-    }
-    .gate-switch button {
-      border: none; background: transparent; padding: 9px; border-radius: 8px;
-      font-weight: 700; cursor: pointer; color: var(--muted);
-    }
-    .gate-switch button.active {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff; box-shadow: 0 2px 6px rgba(9, 61, 112, 0.2);
     }
     .feedback {
       margin-top: 10px; padding: 10px 12px; border-radius: 10px;
@@ -158,12 +146,8 @@
     .comments-box { margin-top: 10px; display: flex; flex-direction: column; gap: 7px; }
     .comment-item { background: var(--surface-2); border-radius: 10px; padding: 8px 10px; font-size: 0.88rem; }
 
-    .saved-grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px;
-    }
-    .saved-grid img {
-      width: 100%; height: 110px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line);
-    }
+    .saved-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+    .saved-grid img { width: 100%; height: 110px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
 
     .messenger-grid { display: grid; grid-template-columns: 240px 1fr; gap: 12px; min-height: 460px; }
     @media (max-width: 720px) { .messenger-grid { grid-template-columns: 1fr; } }
@@ -192,40 +176,26 @@
   </style>
 </head>
 <body>
-  <!-- ECRÃ INICIAL: ENTRAR / CRIAR CONTA -->
+  <!-- ECRÃ INICIAL: APENAS CRIAR CONTA (REGISTADOS ENTRAM DIRECTAMENTE) -->
   <section id="gateScreen" class="gate-screen">
     <div class="gate-card">
       <div class="gate-brand">
         <img class="logo" src="icon-ow.jpg" alt="OTHUEELA WAMPHULA" onerror="this.style.display='none'" />
         <div>
           <div style="font-weight:800;font-size:1.15rem;color:var(--primary-dark);">OTHUEELA WAMPHULA</div>
-          <div class="muted">Província de Nampula • 23 distritos</div>
+          <div class="muted">Criar conta • 23 distritos de Nampula</div>
         </div>
-      </div>
-
-      <div class="gate-switch">
-        <button type="button" id="showLoginBtn" class="active">Entrar</button>
-        <button type="button" id="showSignupBtn">Criar conta</button>
       </div>
 
       <div id="gateFeedback" class="feedback hidden"></div>
 
-      <!-- Entrar -->
-      <form id="loginForm" novalidate>
-        <label for="loginName">Nome completo ou @username</label>
-        <input id="loginName" type="text" placeholder="Ex.: @yara ou Yara Rodrigo" />
-        <label for="loginPass">Palavra-passe</label>
-        <input id="loginPass" type="password" placeholder="A tua palavra-passe" />
-        <button class="btn btn-primary" type="submit" style="width:100%;margin-top:16px;">Entrar</button>
-      </form>
-
       <!-- Criar conta (Passo 1: Todos os campos obrigatórios) -->
-      <form id="signupForm" class="hidden" novalidate>
+      <form id="signupForm" novalidate>
         <label for="signupFullName">Nome completo *</label>
-        <input id="signupFullName" type="text" placeholder="Ex.: Yara Rodrigo" />
+        <input id="signupFullName" type="text" placeholder="Ex.: Rodrigues Tony Kuticha" />
 
         <label for="signupUsername">Username (aparece no perfil) *</label>
-        <input id="signupUsername" type="text" placeholder="Ex.: yara_nampula" />
+        <input id="signupUsername" type="text" placeholder="Ex.: teacher_rodrigo" />
 
         <label for="signupDistrict">Distrito da província de Nampula *</label>
         <select id="signupDistrict"></select>
@@ -260,7 +230,7 @@
         <label for="signupPhoto">Foto de perfil (opcional)</label>
         <input id="signupPhoto" type="file" accept="image/*" />
 
-        <button class="btn btn-primary" type="submit" style="width:100%;margin-top:16px;">Enviar código de validação</button>
+        <button class="btn btn-primary" type="submit" style="width:100%;margin-top:16px;">Criar conta e enviar código</button>
       </form>
 
       <!-- Criar conta (Passo 2: Validar código SMS) -->
@@ -273,7 +243,7 @@
         <label for="verifyInput">Introduz o código de 6 dígitos</label>
         <input id="verifyInput" type="text" inputmode="numeric" maxlength="6" placeholder="000000" />
         <div class="row" style="margin-top:14px;">
-          <button class="btn btn-primary" type="submit" style="flex:1;">Validar e concluir registo</button>
+          <button class="btn btn-primary" type="submit" style="flex:1;">Validar e entrar</button>
           <button class="btn btn-soft" type="button" id="backSignupBtn">Voltar</button>
         </div>
       </form>
@@ -409,4 +379,534 @@
             </div>
             <div class="row" style="margin-top:10px;">
               <button class="btn btn-live" id="startLiveBtn" type="button">🔴 Iniciar Live</button>
-              <button cl
+              <button class="btn btn-soft hidden" id="stopLiveBtn" type="button">⏹ Encerrar</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-amigos" class="hidden">
+          <div class="card">
+            <h2 style="margin:0 0 10px;">Amigos de Nampula</h2>
+            <div id="friendsList" style="display:grid;gap:10px;"></div>
+          </div>
+        </div>
+
+        <div id="tab-grupos" class="hidden">
+          <div class="card">
+            <h2 style="margin:0 0 10px;">Grupos</h2>
+            <div id="groupsList" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+          </div>
+        </div>
+
+        <div id="tab-videos" class="hidden">
+          <div class="card">
+            <h2 style="margin:0 0 10px;">Vídeos</h2>
+            <div id="videosList"></div>
+          </div>
+        </div>
+
+        <!-- PERFIL (PRÓPRIO OU VISITADO) -->
+        <div id="tab-perfil" class="hidden">
+          <div class="card">
+            <div class="row-between" style="margin-bottom:10px;">
+              <h2 id="profileModeTitle" style="margin:0;">Meu Perfil</h2>
+              <button class="btn btn-soft btn-sm hidden" id="backMyProfileBtn" type="button">Voltar ao meu perfil</button>
+            </div>
+
+            <div class="row">
+              <img id="profilePhotoImg" class="avatar avatar-lg" alt="Foto de perfil" />
+              <div>
+                <div id="profileUsernameText" style="font-size:1.15rem;font-weight:800;"></div>
+                <div id="profileFullNameText" class="muted"></div>
+                <span id="profileDistrictPill" class="pill"></span>
+              </div>
+            </div>
+
+            <div id="profileDetails" class="muted" style="margin-top:10px;line-height:1.7;"></div>
+
+            <div id="ownerProfileControls" style="margin-top:12px;">
+              <label for="updateAvatarInput">Atualizar foto de perfil (quantas vezes quiseres)</label>
+              <input id="updateAvatarInput" type="file" accept="image/*" />
+
+              <label for="saveGalleryInput">Guardar foto na minha galeria</label>
+              <input id="saveGalleryInput" type="file" accept="image/*" />
+            </div>
+
+            <h3 style="margin:16px 0 6px;">Fotos guardadas</h3>
+            <div id="profileGalleryGrid" class="saved-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="col-right">
+        <div class="card">
+          <h3 style="margin:0 0 6px;">OTHUEELA WAMPHULA</h3>
+          <p class="muted" style="margin:0;">23 distritos de Nampula ligados num só espaço.</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const LEGACY_KEYS = [
+      "ow_v1_accounts", "ow_v1_session", "ow_v1_posts", "ow_v1_friends", "ow_v1_threads",
+      "ow_v2_accounts", "ow_v2_session", "ow_v2_posts", "ow_v2_friends", "ow_v2_threads",
+      "ow_v3_accounts", "ow_v3_session", "ow_v3_posts", "ow_v3_friends", "ow_v3_threads",
+      "ow_v4_accounts", "ow_v4_session", "ow_v4_posts", "ow_v4_friends", "ow_v4_threads"
+    ];
+    LEGACY_KEYS.forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
+
+    const DISTRICTS_23 = [
+      "Angoche", "Eráti", "Ilha de Moçambique", "Lalaua", "Larde", "Liúpo",
+      "Malema", "Meconta", "Mecubúri", "Memba", "Mogincual", "Mogovolas",
+      "Moma", "Monapo", "Mossuril", "Muecate", "Murrupula", "Nacala-a-Velha",
+      "Nacala Porto", "Nampula (Cidade/Distrito)", "Nacaroa", "Rapale", "Ribáuè"
+    ];
+    const GROUPS = ["Geral", "Comércio", "Estudantes", "Cultura"];
+    const EMOJIS = ["👍", "❤️", "😂", "😮", "🔥", "🇲🇿", "👏", "🎉"];
+    const CONTACTS = [
+      { id: "amelia", fullName: "Amélia Mucavel", username: "amelia_nacala", district: "Nacala Porto", birthYear: 1998, gender: "Feminino", marital: "Solteiro(a)", phone: "+258 84 000 0001", gallery: [] },
+      { id: "helder", fullName: "Hélder Nhantumbo", username: "helder_ilha", district: "Ilha de Moçambique", birthYear: 1995, gender: "Masculino", marital: "Casado(a)", phone: "+258 84 000 0002", gallery: [] },
+      { id: "sonia", fullName: "Sónia Macuácua", username: "sonia_monapo", district: "Monapo", birthYear: 2000, gender: "Feminino", marital: "Solteiro(a)", phone: "+258 84 000 0003", gallery: [] }
+    ];
+
+    const KEYS = {
+      accounts: "ow_v5_accounts",
+      session: "ow_v5_session",
+      posts: "ow_v5_posts",
+      friends: "ow_v5_friends",
+      threads: "ow_v5_threads"
+    };
+
+    let mem = {};
+    const storeGet = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (_) { return mem[k] ?? fb; } };
+    const storeSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) { mem[k] = v; } };
+    const storeDel = (k) => { try { localStorage.removeItem(k); } catch (_) {} delete mem[k]; };
+    const makeId = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "id_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+
+    let accounts = storeGet(KEYS.accounts, []);
+    let currentUser = storeGet(KEYS.session, null);
+    let posts = storeGet(KEYS.posts, []);
+    let friends = storeGet(KEYS.friends, []);
+    let threads = storeGet(KEYS.threads, {});
+
+    let pendingSignup = null;
+    let viewingUserKey = null;
+    let activeThreadId = CONTACTS[0].id;
+    let activeGroup = null;
+    let draftMedia = { type: null, url: null };
+    let liveStream = null;
+    let recorder = null;
+    let audioChunks = [];
+
+    const esc = (s = "") => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    const normUser = (u) => String(u || "").replace(/^@+/, "").trim().toLowerCase();
+    const hashPass = (p) => btoa(unescape(encodeURIComponent(p + "::othueela")));
+    const toast = (m) => {
+      const el = document.getElementById("toast");
+      el.textContent = m; el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    };
+    const setFeedback = (msg, isError = false) => {
+      const el = document.getElementById("gateFeedback");
+      el.textContent = msg; el.classList.toggle("error", isError); el.classList.remove("hidden");
+    };
+    const clearFeedback = () => document.getElementById("gateFeedback").classList.add("hidden");
+
+    const avatarSvg = (name = "OW") => {
+      const init = (name || "OW").split(" ").filter(Boolean).map(p => p[0]).join("").slice(0,2).toUpperCase() || "OW";
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f5ea8"/><stop offset="100%" stop-color="#137a55"/></linearGradient></defs><rect width="120" height="120" rx="60" fill="url(#g)"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="42" font-weight="700">${init}</text></svg>`;
+      return "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svg)));
+    };
+    const readFile = (file, cb) => {
+      if (!file) return cb(null);
+      const r = new FileReader();
+      r.onload = () => cb(r.result);
+      r.onerror = () => cb(null);
+      r.readAsDataURL(file);
+    };
+
+    function saveData() {
+      storeSet(KEYS.accounts, accounts);
+      storeSet(KEYS.posts, posts);
+      storeSet(KEYS.friends, friends);
+      storeSet(KEYS.threads, threads);
+      if (currentUser) storeSet(KEYS.session, currentUser);
+    }
+
+    function populateDistricts() {
+      const s = document.getElementById("signupDistrict");
+      const f = document.getElementById("districtFilter");
+      s.innerHTML = ""; f.innerHTML = "";
+      s.add(new Option("Seleciona o distrito...", ""));
+      f.add(new Option("Todos os 23 distritos", "ALL"));
+      DISTRICTS_23.forEach(d => { s.add(new Option(d, d)); f.add(new Option(d, d)); });
+    }
+
+    function seed() {
+      if (!posts.length) {
+        posts = [{
+          id: makeId(), authorUsername: "othueela", authorFullName: "OTHUEELA WAMPHULA",
+          district: "Nampula (Cidade/Distrito)", group: "Geral", avatar: avatarSvg("OW"),
+          text: "Bem-vindo ao OTHUEELA WAMPHULA! Conta validada por telemóvel e pronta para os 23 distritos. 🇲🇿",
+          mediaType: null, mediaUrl: null, reactions: { "👍": 4, "❤️": 2 }, comments: [], createdAt: new Date().toISOString()
+        }];
+      }
+      CONTACTS.forEach(c => {
+        if (!threads[c.id]) threads[c.id] = [{ sender: "@" + c.username, mine: false, text: `Olá! Como estão as coisas em ${c.district}?`, time: "Agora" }];
+      });
+      saveData();
+    }
+
+    function syncGate() {
+      const gate = document.getElementById("gateScreen");
+      const app = document.getElementById("appShell");
+      if (!currentUser) { gate.classList.remove("hidden"); app.classList.add("hidden"); return; }
+      gate.classList.add("hidden"); app.classList.remove("hidden");
+      const av = currentUser.photo || avatarSvg(currentUser.fullName);
+      ["sideAvatar", "inicioAvatar", "composerAvatar"].forEach(id => { document.getElementById(id).src = av; });
+      document.getElementById("topUserInfo").textContent = `@${currentUser.username} • ${currentUser.district}`;
+      document.getElementById("sideUsername").textContent = `@${currentUser.username}`;
+      document.getElementById("sideFullName").textContent = currentUser.fullName;
+      document.getElementById("sideDistrict").textContent = currentUser.district;
+      document.getElementById("inicioGreeting").textContent = `Olá, @${currentUser.username}!`;
+      document.getElementById("inicioFullName").textContent = currentUser.fullName;
+      document.getElementById("inicioDistrict").textContent = currentUser.district;
+      renderProfile();
+    }
+
+    function openTab(tab) {
+      if (tab === "perfil") viewingUserKey = null;
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      ["inicio", "feed", "papo", "live", "amigos", "grupos", "videos", "perfil"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+      });
+      if (tab === "perfil") renderProfile();
+    }
+
+    function visitProfile(usernameOrId) {
+      viewingUserKey = usernameOrId;
+      openTab("perfil");
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === "perfil"));
+    }
+
+    function resolveProfileTarget() {
+      if (!viewingUserKey || normUser(viewingUserKey) === normUser(currentUser.username)) {
+        return { person: currentUser, isOwner: true };
+      }
+      const acc = accounts.find(a => normUser(a.username) === normUser(viewingUserKey));
+      if (acc) return { person: acc, isOwner: false };
+      const c = CONTACTS.find(x => x.id === viewingUserKey || normUser(x.username) === normUser(viewingUserKey));
+      return { person: c || currentUser, isOwner: !c };
+    }
+
+    function renderProfile() {
+      if (!currentUser) return;
+      const { person, isOwner } = resolveProfileTarget();
+      document.getElementById("profileModeTitle").textContent = isOwner ? "Meu Perfil" : `Perfil de @${person.username}`;
+      document.getElementById("backMyProfileBtn").classList.toggle("hidden", isOwner);
+      document.getElementById("ownerProfileControls").classList.toggle("hidden", !isOwner);
+      document.getElementById("profilePhotoImg").src = person.photo || avatarSvg(person.fullName);
+      document.getElementById("profileUsernameText").textContent = `@${person.username}`;
+      document.getElementById("profileFullNameText").textContent = person.fullName;
+      document.getElementById("profileDistrictPill").textContent = person.district;
+
+      const phoneLine = isOwner
+        ? `<div><strong>Telefone (privado — só tu vês):</strong> ${esc(person.phone)}</div>`
+        : `<div class="muted">Telefone oculto por privacidade.</div>`;
+
+      document.getElementById("profileDetails").innerHTML = `
+        <div><strong>Nome completo:</strong> ${esc(person.fullName)}</div>
+        <div><strong>Ano de nascença:</strong> ${esc(person.birthYear)}</div>
+        <div><strong>Gênero:</strong> ${esc(person.gender)}</div>
+        <div><strong>Estado civil:</strong> ${esc(person.marital)}</div>
+        ${phoneLine}
+      `;
+
+      const gallery = person.gallery || [];
+      document.getElementById("profileGalleryGrid").innerHTML = gallery.length
+        ? gallery.map(src => `<img src="${src}" alt="Foto guardada" />`).join("")
+        : `<div class="muted">Sem fotos guardadas ainda.</div>`;
+    }
+
+    function showGateStep(step) {
+      clearFeedback();
+      document.getElementById("signupForm").classList.toggle("hidden", step !== "signup");
+      document.getElementById("verifyForm").classList.toggle("hidden", step !== "verify");
+    }
+
+    document.getElementById("backSignupBtn").addEventListener("click", () => showGateStep("signup"));
+    document.getElementById("backMyProfileBtn").addEventListener("click", () => { viewingUserKey = null; renderProfile(); });
+
+    document.getElementById("signupForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const fullName = document.getElementById("signupFullName").value.trim();
+      const username = normUser(document.getElementById("signupUsername").value);
+      const district = document.getElementById("signupDistrict").value;
+      const phone = document.getElementById("signupPhone").value.trim();
+      const birthYear = document.getElementById("signupBirthYear").value.trim();
+      const gender = document.getElementById("signupGender").value;
+      const marital = document.getElementById("signupMarital").value;
+      const pass = document.getElementById("signupPass").value;
+      const file = document.getElementById("signupPhoto").files[0];
+
+      if (!fullName) return setFeedback("O nome completo é obrigatório.", true);
+      if (!/^[a-z0-9._]{3,20}$/.test(username)) return setFeedback("Username obrigatório (3-20 letras, números, . ou _).", true);
+      if (!district) return setFeedback("Escolhe o distrito da província de Nampula.", true);
+      if (phone.replace(/\D/g, "").length < 8) return setFeedback("Número de telefone obrigatório e válido.", true);
+      const yearNum = Number(birthYear);
+      if (!yearNum || yearNum < 1920 || yearNum > 2020) return setFeedback("Ano de nascença obrigatório e válido.", true);
+      if (!gender) return setFeedback("O gênero é obrigatório.", true);
+      if (!marital) return setFeedback("O estado civil é obrigatório.", true);
+      if (pass.length < 4) return setFeedback("A palavra-passe deve ter pelo menos 4 caracteres.", true);
+
+      const finish = (photo) => {
+        const code = String(Math.floor(100000 + Math.random() * 900000));
+        pendingSignup = {
+          fullName, username, district, phone, birthYear: yearNum, gender, marital,
+          passHash: hashPass(pass), photo: photo || avatarSvg(fullName), gallery: photo ? [photo] : [], code
+        };
+        document.getElementById("verifyPhoneLabel").textContent = phone;
+        document.getElementById("simulatedOtpCode").textContent = code;
+        document.getElementById("verifyInput").value = "";
+        showGateStep("verify");
+        setFeedback("Código enviado. Valida para concluir a criação da conta.");
+      };
+      if (file) readFile(file, finish); else finish(null);
+    });
+
+    document.getElementById("verifyForm").addEventListener("submit", e => {
+      e.preventDefault();
+      if (!pendingSignup) return showGateStep("signup");
+      const entered = document.getElementById("verifyInput").value.trim();
+      if (entered !== pendingSignup.code) return setFeedback("Código incorreto. Confere o código mostrado.", true);
+
+      const acc = {
+        fullName: pendingSignup.fullName,
+        username: pendingSignup.username,
+        district: pendingSignup.district,
+        phone: pendingSignup.phone,
+        birthYear: pendingSignup.birthYear,
+        gender: pendingSignup.gender,
+        marital: pendingSignup.marital,
+        passHash: pendingSignup.passHash,
+        photo: pendingSignup.photo,
+        gallery: pendingSignup.gallery || [],
+        verified: true
+      };
+      accounts = accounts.filter(a => normUser(a.username) !== normUser(acc.username));
+      accounts.push(acc);
+      currentUser = acc;
+      pendingSignup = null;
+      saveData();
+      syncGate();
+      renderFeed(); renderVideos(); renderFriends(); renderGroups(); renderPapo();
+      toast("Conta criada! Bem-vindo ao OTHUEELA WAMPHULA.");
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      storeDel(KEYS.session);
+      currentUser = null;
+      viewingUserKey = null;
+      syncGate();
+      showGateStep("signup");
+    });
+
+    document.getElementById("updateAvatarInput").addEventListener("change", e => readFile(e.target.files[0], url => {
+      if (!url || !currentUser) return;
+      currentUser.photo = url;
+      const idx = accounts.findIndex(a => normUser(a.username) === normUser(currentUser.username));
+      if (idx >= 0) accounts[idx].photo = url;
+      saveData(); syncGate(); toast("Foto de perfil atualizada!");
+    }));
+
+    document.getElementById("saveGalleryInput").addEventListener("change", e => readFile(e.target.files[0], url => {
+      if (!url || !currentUser) return;
+      currentUser.gallery = currentUser.gallery || [];
+      currentUser.gallery.unshift(url);
+      const idx = accounts.findIndex(a => normUser(a.username) === normUser(currentUser.username));
+      if (idx >= 0) accounts[idx].gallery = currentUser.gallery;
+      saveData(); renderProfile(); toast("Foto guardada no perfil!");
+    }));
+
+    function renderFeed() {
+      const dist = document.getElementById("districtFilter").value || "ALL";
+      const list = posts.filter(p => (dist === "ALL" || p.district === dist) && (!activeGroup || p.group === activeGroup));
+      document.getElementById("feedList").innerHTML = list.map(p => `
+        <article class="card">
+          <div class="row" style="cursor:pointer;" onclick="visitProfile('${esc(p.authorUsername)}')">
+            <img class="avatar" src="${p.avatar || avatarSvg(p.authorFullName)}" alt="" />
+            <div>
+              <div style="font-weight:800;">@${esc(p.authorUsername)} <span class="muted">(${esc(p.authorFullName)})</span></div>
+              <div class="muted">${esc(p.district)} • <span class="pill">${esc(p.group || "Geral")}</span></div>
+            </div>
+          </div>
+          <p style="margin:10px 0 0;white-space:pre-wrap;">${esc(p.text)}</p>
+          ${p.mediaType === "image" ? `<div class="media-frame"><img src="${p.mediaUrl}" alt="" /></div>` : ""}
+          ${p.mediaType === "video" ? `<div class="media-frame"><video src="${p.mediaUrl}" controls playsinline></video></div>` : ""}
+          <div class="reaction-bar">
+            <button class="react-btn" onclick="reactPost('${p.id}','👍')">👍 ${p.reactions?.["👍"] || 0}</button>
+            <button class="react-btn" onclick="reactPost('${p.id}','❤️')">❤️ ${p.reactions?.["❤️"] || 0}</button>
+            <button class="react-btn" onclick="openTab('papo')">💬 Papo</button>
+          </div>
+          <div class="comments-box">
+            ${(p.comments || []).map(c => `<div class="comment-item"><strong>@${esc(c.author)}:</strong> ${esc(c.text)}</div>`).join("")}
+            <div class="row">
+              <input id="c-${p.id}" placeholder="Comentar..." />
+              <button class="btn btn-soft btn-sm" onclick="addComment('${p.id}')">Enviar</button>
+            </div>
+          </div>
+        </article>
+      `).join("") || `<div class="card"><p class="muted">Sem publicações neste filtro.</p></div>`;
+    }
+
+    function renderVideos() {
+      const vids = posts.filter(p => p.mediaType === "video");
+      document.getElementById("videosList").innerHTML = vids.map(v => `
+        <article class="card" style="box-shadow:none;border:1px solid var(--line);">
+          <div style="font-weight:800;margin-bottom:6px;">@${esc(v.authorUsername)} • ${esc(v.district)}</div>
+          <div class="media-frame"><video src="${v.mediaUrl}" controls playsinline></video></div>
+        </article>
+      `).join("") || `<p class="muted">Ainda não há vídeos publicados.</p>`;
+    }
+
+    function renderFriends() {
+      const others = accounts.filter(a => normUser(a.username) !== normUser(currentUser.username));
+      const directory = [...others.map(a => ({ id: a.username, username: a.username, fullName: a.fullName, district: a.district })), ...CONTACTS];
+      document.getElementById("friendsList").innerHTML = directory.map(c => {
+        const isF = friends.includes(c.id);
+        return `
+          <div class="row-between" style="border:1px solid var(--line);padding:10px;border-radius:10px;">
+            <div class="row" style="cursor:pointer;" onclick="visitProfile('${esc(c.username)}')">
+              <img class="avatar" src="${avatarSvg(c.fullName)}" alt="" />
+              <div>
+                <div style="font-weight:700;">@${esc(c.username)}</div>
+                <div class="muted">${esc(c.fullName)} • ${esc(c.district)}</div>
+              </div>
+            </div>
+            <div class="row">
+              <button class="btn btn-soft btn-sm" onclick="visitProfile('${esc(c.username)}')">Ver perfil</button>
+              <button class="btn ${isF ? "btn-soft" : "btn-primary"} btn-sm" onclick="toggleFriend('${esc(c.id)}')">${isF ? "Amigo ✓" : "Adicionar"}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderGroups() {
+      document.getElementById("groupsList").innerHTML = [
+        `<button class="btn ${!activeGroup ? "btn-primary" : "btn-soft"}" onclick="setGroup(null)">Todos</button>`,
+        ...GROUPS.map(g => `<button class="btn ${activeGroup === g ? "btn-primary" : "btn-soft"}" onclick="setGroup('${g}')">${g}</button>`)
+      ].join("");
+    }
+
+    function renderPapo() {
+      document.getElementById("threadList").innerHTML = CONTACTS.map(c => `
+        <button type="button" class="thread-item ${c.id === activeThreadId ? "active" : ""}" onclick="activeThreadId='${c.id}';renderPapo();">
+          <img class="avatar" src="${avatarSvg(c.fullName)}" alt="" />
+          <div><div style="font-weight:700;font-size:0.9rem;">@${esc(c.username)} <span class="dot-online"></span></div><div class="muted">${esc(c.district)}</div></div>
+        </button>
+      `).join("");
+      const active = CONTACTS.find(c => c.id === activeThreadId) || CONTACTS[0];
+      document.getElementById("activeThreadAvatar").src = avatarSvg(active.fullName);
+      document.getElementById("activeThreadName").textContent = `@${active.username} (${active.fullName})`;
+      const msgs = threads[active.id] || [];
+      const box = document.getElementById("papoMessages");
+      box.innerHTML = msgs.map(m => `
+        <div class="msg-row ${m.mine ? "mine" : ""}">
+          <div class="msg-bubble">
+            ${m.text ? `<div>${esc(m.text)}</div>` : ""}
+            ${m.photo ? `<img src="${m.photo}" alt="" />` : ""}
+            ${m.audio ? `<audio controls src="${m.audio}"></audio>` : ""}
+            <div style="font-size:0.7rem;opacity:0.75;margin-top:3px;">${esc(m.time || "")}</div>
+          </div>
+        </div>
+      `).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderEmojis(containerId, inputId) {
+      document.getElementById(containerId).innerHTML = EMOJIS.map(e =>
+        `<button type="button" class="emoji-chip" onclick="const i=document.getElementById('${inputId}');i.value+='${e}';i.focus();">${e}</button>`
+      ).join("");
+    }
+
+    function reactPost(id, em) { const p = posts.find(x => x.id === id); if (!p) return; p.reactions[em] = (p.reactions[em] || 0) + 1; saveData(); renderFeed(); }
+    function addComment(id) { const inp = document.getElementById("c-" + id); if (!inp.value.trim()) return; const p = posts.find(x => x.id === id); p.comments.push({ author: currentUser.username, text: inp.value.trim() }); saveData(); renderFeed(); }
+    function toggleFriend(id) { friends = friends.includes(id) ? friends.filter(x => x !== id) : [...friends, id]; saveData(); renderFriends(); }
+    function setGroup(g) { activeGroup = g; renderGroups(); renderFeed(); openTab("feed"); }
+
+    document.querySelectorAll(".nav-tab").forEach(b => b.addEventListener("click", () => openTab(b.dataset.tab)));
+    document.getElementById("districtFilter").addEventListener("change", renderFeed);
+
+    document.getElementById("postPhoto").addEventListener("change", e => readFile(e.target.files[0], url => {
+      if (!url) return; draftMedia = { type: "image", url };
+      const box = document.getElementById("draftPreview"); box.classList.remove("hidden"); box.innerHTML = `<img src="${url}" alt="" />`;
+    }));
+    document.getElementById("postVideo").addEventListener("change", e => readFile(e.target.files[0], url => {
+      if (!url) return; draftMedia = { type: "video", url };
+      const box = document.getElementById("draftPreview"); box.classList.remove("hidden"); box.innerHTML = `<video src="${url}" controls playsinline></video>`;
+    }));
+    document.getElementById("publishBtn").addEventListener("click", () => {
+      const text = document.getElementById("postInput").value.trim();
+      if (!text && !draftMedia.url) return toast("Escreve algo ou anexa foto/vídeo.");
+      posts.unshift({
+        id: makeId(), authorUsername: currentUser.username, authorFullName: currentUser.fullName,
+        district: currentUser.district, group: document.getElementById("postGroup").value, avatar: currentUser.photo,
+        text, mediaType: draftMedia.type, mediaUrl: draftMedia.url,
+        reactions: { "👍": 0, "❤️": 0 }, comments: [], createdAt: new Date().toISOString()
+      });
+      document.getElementById("postInput").value = ""; draftMedia = { type: null, url: null };
+      document.getElementById("draftPreview").classList.add("hidden");
+      saveData(); renderFeed(); renderVideos(); toast("Publicado!");
+    });
+
+    const pushPapoMsg = (payload) => {
+      threads[activeThreadId] = threads[activeThreadId] || [];
+      threads[activeThreadId].push({ sender: "@" + currentUser.username, mine: true, time: new Date().toLocaleTimeString("pt-MZ", { hour: "2-digit", minute: "2-digit" }), ...payload });
+      saveData(); renderPapo();
+    };
+    document.getElementById("papoSendBtn").addEventListener("click", () => { const inp = document.getElementById("papoInput"); if (!inp.value.trim()) return; pushPapoMsg({ text: inp.value.trim() }); inp.value = ""; });
+    document.getElementById("papoPhotoInput").addEventListener("change", e => readFile(e.target.files[0], url => url && pushPapoMsg({ photo: url })));
+    document.getElementById("papoRecBtn").addEventListener("click", async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = []; recorder = new MediaRecorder(stream);
+        recorder.ondataavailable = e => audioChunks.push(e.data);
+        recorder.onstop = () => { stream.getTracks().forEach(t => t.stop()); readFile(new Blob(audioChunks, { type: "audio/webm" }), url => url && pushPapoMsg({ audio: url })); };
+        recorder.start();
+        document.getElementById("papoRecBtn").classList.add("hidden"); document.getElementById("papoStopRecBtn").classList.remove("hidden");
+      } catch (_) { toast("Microfone não disponível."); }
+    });
+    document.getElementById("papoStopRecBtn").addEventListener("click", () => {
+      recorder?.stop();
+      document.getElementById("papoStopRecBtn").classList.add("hidden"); document.getElementById("papoRecBtn").classList.remove("hidden");
+    });
+
+    document.getElementById("startLiveBtn").addEventListener("click", async () => {
+      try {
+        liveStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        document.getElementById("liveVideo").srcObject = liveStream;
+        document.getElementById("liveBadge").textContent = "AO VIVO";
+        document.getElementById("startLiveBtn").classList.add("hidden"); document.getElementById("stopLiveBtn").classList.remove("hidden");
+      } catch (_) { toast("Sem permissão de câmara/microfone."); }
+    });
+    document.getElementById("stopLiveBtn").addEventListener("click", () => {
+      liveStream?.getTracks().forEach(t => t.stop());
+      document.getElementById("liveVideo").srcObject = null;
+      document.getElementById("liveBadge").textContent = "OFFLINE";
+      document.getElementById("startLiveBtn").classList.remove("hidden"); document.getElementById("stopLiveBtn").classList.add("hidden");
+    });
+
+    populateDistricts();
+    renderEmojis("postEmojis", "postInput");
+    renderEmojis("papoEmojis", "papoInput");
+    seed();
+    syncGate();
+    if (currentUser) { renderFeed(); renderVideos(); renderFriends(); renderGroups(); renderPapo(); }
+  </script>
+</body>
+</html>
