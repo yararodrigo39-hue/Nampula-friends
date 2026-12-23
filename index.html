@@ -37,7 +37,6 @@
     .row { display: flex; align-items: center; gap: 10px; }
     .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 
-    /* Ecrã inicial: APENAS entrar / criar conta */
     .gate-screen {
       min-height: 100vh;
       display: grid;
@@ -87,13 +86,28 @@
       color: #fff;
       box-shadow: 0 2px 6px rgba(9, 61, 112, 0.2);
     }
+    .feedback {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: #e6f4ea;
+      color: #137333;
+      border: 1px solid #b7e1cd;
+    }
+    .feedback.error {
+      background: #fce8e6;
+      color: #a50e0e;
+      border-color: #f6aea9;
+    }
     .sms-box {
       background: var(--gold-soft);
       border: 1px solid rgba(217, 138, 28, 0.45);
       color: #6f4000;
       border-radius: 12px;
       padding: 12px;
-      margin-top: 12px;
+      margin-top: 10px;
       font-size: 0.9rem;
     }
     .otp-code {
@@ -104,7 +118,6 @@
       margin-top: 4px;
     }
 
-    /* Barra superior após entrar */
     .topbar {
       position: sticky;
       top: 0;
@@ -134,7 +147,6 @@
     .nav-tab:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
     .nav-tab.active { color: var(--ink); background: var(--gold); }
 
-    /* Layout */
     .layout {
       max-width: 1320px;
       margin: 16px auto 70px;
@@ -157,7 +169,6 @@
       margin-bottom: 14px;
       border: 1px solid var(--line);
     }
-
     .avatar {
       width: 40px; height: 40px; border-radius: 50%;
       object-fit: cover; background: var(--surface-2); flex-shrink: 0;
@@ -175,10 +186,6 @@
       width: 100%; border: 1px solid var(--line); border-radius: 10px;
       padding: 10px 12px; font-family: inherit; font-size: 0.94rem; background: var(--surface);
       color: var(--ink);
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: 2px solid rgba(15, 94, 168, 0.22);
-      border-color: var(--primary);
     }
     textarea { min-height: 74px; resize: vertical; }
 
@@ -213,7 +220,6 @@
       padding: 7px 6px; border-radius: 8px; font-weight: 700; font-size: 0.84rem;
       cursor: pointer; color: var(--muted);
     }
-    .react-btn:hover { background: var(--surface-2); color: var(--primary); }
     .comments-box { margin-top: 10px; display: flex; flex-direction: column; gap: 7px; }
     .comment-item { background: var(--surface-2); border-radius: 10px; padding: 8px 10px; font-size: 0.88rem; }
 
@@ -223,61 +229,33 @@
       gap: 12px;
       min-height: 460px;
     }
-    @media (max-width: 720px) {
-      .messenger-grid { grid-template-columns: 1fr; }
-    }
-    .thread-list {
-      border-right: 1px solid var(--line);
-      padding-right: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .thread-item {
-      display: flex; align-items: center; gap: 9px; padding: 8px;
-      border-radius: 10px; cursor: pointer; border: none; background: transparent; text-align: left;
-    }
+    @media (max-width: 720px) { .messenger-grid { grid-template-columns: 1fr; } }
+    .thread-list { border-right: 1px solid var(--line); padding-right: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .thread-item { display: flex; align-items: center; gap: 9px; padding: 8px; border-radius: 10px; cursor: pointer; border: none; background: transparent; text-align: left; }
     .thread-item.active, .thread-item:hover { background: var(--surface-2); border-left: 3px solid var(--gold); }
-    .dot-online {
-      width: 10px; height: 10px; border-radius: 50%; background: var(--accent);
-      display: inline-block; margin-left: 4px;
-    }
+    .dot-online { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; margin-left: 4px; }
     .chat-panel { display: flex; flex-direction: column; }
-    .chat-messages {
-      flex: 1; min-height: 290px; max-height: 360px; overflow-y: auto;
-      display: flex; flex-direction: column; gap: 8px; padding: 12px;
-      background: var(--bg); border-radius: 12px; margin-bottom: 10px;
-    }
+    .chat-messages { flex: 1; min-height: 290px; max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--bg); border-radius: 12px; margin-bottom: 10px; }
     .msg-row { display: flex; align-items: flex-end; gap: 7px; }
     .msg-row.mine { flex-direction: row-reverse; }
-    .msg-bubble {
-      padding: 9px 13px; border-radius: 18px; max-width: 76%;
-      background: var(--surface-2); color: var(--ink); font-size: 0.92rem;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
-    }
-    .msg-row.mine .msg-bubble {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff;
-    }
+    .msg-bubble { padding: 9px 13px; border-radius: 18px; max-width: 76%; background: var(--surface-2); color: var(--ink); font-size: 0.92rem; }
+    .msg-row.mine .msg-bubble { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; }
     .msg-bubble audio { width: 210px; max-width: 100%; height: 32px; margin-top: 4px; }
     .msg-bubble img { max-width: 220px; border-radius: 10px; margin-top: 4px; display: block; }
-    .composer-pill {
-      display: flex; align-items: center; gap: 6px;
-      background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 5px 8px 5px 14px;
-    }
+    .composer-pill { display: flex; align-items: center; gap: 6px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 5px 8px 5px 14px; }
     .composer-pill input { border: none; background: transparent; padding: 6px; outline: none; }
 
     .toast {
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
       background: var(--primary-dark); color: #fff; border: 1px solid var(--gold);
-      padding: 10px 16px; border-radius: 999px;
-      font-size: 0.88rem; font-weight: 600; opacity: 0; pointer-events: none; transition: 0.2s; z-index: 99;
+      padding: 10px 16px; border-radius: 999px; font-size: 0.88rem; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: 0.2s; z-index: 99;
     }
     .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
-  <!-- ECRÃ INICIAL: APENAS ENTRAR / CRIAR CONTA -->
+  <!-- ECRÃ INICIAL: ENTRAR / CRIAR CONTA -->
   <section id="gateScreen" class="gate-screen">
     <div class="gate-card">
       <div class="gate-brand">
@@ -293,30 +271,32 @@
         <button type="button" id="showSignupBtn">Criar conta</button>
       </div>
 
-      <!-- Entrar -->
-      <form id="loginForm">
+      <div id="gateFeedback" class="feedback hidden"></div>
+
+      <!-- Entrar (para quem já está registado) -->
+      <form id="loginForm" novalidate>
         <label for="loginName">Nome</label>
-        <input id="loginName" type="text" required placeholder="O teu nome" />
+        <input id="loginName" type="text" placeholder="O teu nome" />
 
         <label for="loginPass">Palavra-passe</label>
-        <input id="loginPass" type="password" required placeholder="A tua palavra-passe" />
+        <input id="loginPass" type="password" placeholder="A tua palavra-passe" />
 
         <button class="btn btn-primary" type="submit" style="width:100%;margin-top:16px;">Entrar</button>
       </form>
 
-      <!-- Criar conta (Passo 1: Dados + Telemóvel) -->
-      <form id="signupForm" class="hidden">
+      <!-- Criar conta (Passo 1: Dados + Telemóvel + Distrito) -->
+      <form id="signupForm" class="hidden" novalidate>
         <label for="signupName">Nome</label>
-        <input id="signupName" type="text" required placeholder="Ex.: Yara Rodrigo" />
+        <input id="signupName" type="text" placeholder="Ex.: Yara Rodrigo" />
 
         <label for="signupPhone">Número de telemóvel</label>
-        <input id="signupPhone" type="tel" required placeholder="Ex.: +258 86 150 2734" />
+        <input id="signupPhone" type="tel" placeholder="Ex.: +258 86 150 2734" />
 
         <label for="signupPass">Palavra-passe</label>
-        <input id="signupPass" type="password" required minlength="4" placeholder="Cria uma palavra-passe" />
+        <input id="signupPass" type="password" placeholder="Mínimo 4 caracteres" />
 
         <label for="signupDistrict">Distrito da província de Nampula</label>
-        <select id="signupDistrict" required></select>
+        <select id="signupDistrict"></select>
 
         <label for="signupPhoto">Foto de perfil (opcional)</label>
         <input id="signupPhoto" type="file" accept="image/*" />
@@ -325,25 +305,25 @@
       </form>
 
       <!-- Criar conta (Passo 2: Validar código SMS) -->
-      <form id="verifyForm" class="hidden">
+      <form id="verifyForm" class="hidden" novalidate>
         <div class="sms-box">
-          <div>SMS de validação enviado para <strong id="verifyPhoneLabel"></strong>:</div>
+          <div>Código enviado para <strong id="verifyPhoneLabel"></strong>:</div>
           <div class="otp-code" id="simulatedOtpCode">------</div>
-          <div class="muted" style="margin-top:4px;">(Simulação local para GitHub Pages; SMS real requer backend.)</div>
+          <div class="muted" style="margin-top:4px;">(Simulação local para GitHub Pages.)</div>
         </div>
 
         <label for="verifyInput">Introduz o código de 6 dígitos</label>
-        <input id="verifyInput" type="text" inputmode="numeric" maxlength="6" required placeholder="000000" />
+        <input id="verifyInput" type="text" inputmode="numeric" maxlength="6" placeholder="000000" />
 
         <div class="row" style="margin-top:14px;">
-          <button class="btn btn-primary" type="submit" style="flex:1;">Validar e criar conta</button>
+          <button class="btn btn-primary" type="submit" style="flex:1;">Validar e concluir registo</button>
           <button class="btn btn-soft" type="button" id="backSignupBtn">Voltar</button>
         </div>
       </form>
     </div>
   </section>
 
-  <!-- APLICAÇÃO (SÓ APARECE DEPOIS DE ENTRAR OU VALIDAR CONTA) -->
+  <!-- APLICAÇÃO -->
   <div id="appShell" class="hidden">
     <header class="topbar">
       <div class="topbar-inner">
@@ -442,10 +422,8 @@
                     </div>
                   </div>
                 </div>
-
                 <div id="papoMessages" class="chat-messages"></div>
                 <div class="emoji-row" id="papoEmojis" style="margin-bottom:8px;"></div>
-
                 <div class="composer-pill">
                   <label style="margin:0;cursor:pointer;" title="Enviar foto">
                     🖼️ <input id="papoPhotoInput" type="file" accept="image/*" hidden />
@@ -478,26 +456,29 @@
         </div>
 
         <div id="tab-amigos" class="hidden">
-          <div class="card">
-            <h2 style="margin:0 0 10px;">Amigos de Nampula</h2>
-            <div id="friendsList" style="display:grid;gap:10px;"></div>
-          </div>
+          <div class="card"><h2 style="margin:0 0 10px;">Amigos de Nampula</h2><div id="friendsList" style="display:grid;gap:10px;"></div></div>
         </div>
 
         <div id="tab-grupos" class="hidden">
-          <div class="card">
-            <h2 style="margin:0 0 10px;">Grupos</h2>
-            <div id="groupsList" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
-          </div>
+          <div class="card"><h2 style="margin:0 0 10px;">Grupos</h2><div id="groupsList" style="display:flex;gap:8px;flex-wrap:wrap;"></div></div>
         </div>
 
         <div id="tab-videos" class="hidden">
-          <div class="card">
-            <h2 style="margin:0 0 10px;">Vídeos</h2>
-            <div id="videosList"></div>
-          </div>
+          <div class="card"><h2 style="margin:0 0 10px;">Vídeos</h2><div id="videosList"></div></div>
         </div>
       </section>
 
       <aside class="col-right">
-   
+        <div class="card">
+          <h3 style="margin:0 0 6px;">OTHUEELA WAMPHULA</h3>
+          <p class="muted" style="margin:0;">23 distritos de Nampula ligados num só espaço.</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const LEGACY_KEYS = [
+      "ow_v1
