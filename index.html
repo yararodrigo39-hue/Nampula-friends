@@ -35,7 +35,7 @@
     .hidden { display: none !important; }
     .muted { color: var(--muted); font-size: 0.86rem; }
     .row { display: flex; align-items: center; gap: 10px; }
-    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 
     .gate-screen {
       min-height: 100vh;
@@ -78,9 +78,7 @@
       display: flex;
       align-items: center;
     }
-    .pass-wrap input {
-      padding-right: 84px;
-    }
+    .pass-wrap input { padding-right: 84px; }
     .pass-toggle {
       position: absolute;
       right: 8px;
@@ -261,7 +259,7 @@
 
       <div id="gateFeedback" class="feedback hidden"></div>
 
-      <!-- Entrar (primeiro) -->
+      <!-- Entrar -->
       <form id="loginForm" novalidate>
         <label for="loginName">Nome completo ou @username</label>
         <input id="loginName" type="text" placeholder="Ex.: Rodrigues Tony Kuticha ou @teacher_rodrigo" />
@@ -275,7 +273,7 @@
         <button class="btn btn-primary" type="submit" style="width:100%;margin-top:16px;">Entrar</button>
       </form>
 
-      <!-- Criar conta (depois) -->
+      <!-- Criar conta -->
       <form id="signupForm" class="hidden" novalidate>
         <label for="signupFullName">Nome completo *</label>
         <input id="signupFullName" type="text" placeholder="Ex.: Rodrigues Tony Kuticha" />
@@ -394,9 +392,12 @@
         <!-- FEED (ABRE PRIMEIRO AO ENTRAR) -->
         <div id="tab-feed">
           <div class="card">
-            <div class="row-between" style="margin-bottom:8px;">
-              <strong>Fotos novas e vídeos recentes</strong>
-              <button class="btn btn-soft btn-sm" onclick="openTab('videos')">Ver todos os vídeos</button>
+            <div class="row-between">
+              <div class="row" style="flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" id="feedScopeFriendsBtn" type="button">👥 Amigos cadastrados</button>
+                <button class="btn btn-soft btn-sm" id="feedScopeAllBtn" type="button">🌍 Todos os 23 distritos</button>
+              </div>
+              <button class="btn btn-soft btn-sm" onclick="openTab('videos')">🎬 Vídeos</button>
             </div>
             <div id="mediaStrip" class="strip-grid"></div>
           </div>
@@ -494,11 +495,12 @@
           </div>
         </div>
 
-        <!-- AMIGOS -->
+        <!-- AMIGOS (PESQUISA + TODOS OS CADASTROS + TORNAR AMIGO) -->
         <div id="tab-amigos" class="hidden">
           <div class="card">
-            <h2 style="margin:0 0 10px;">👥 Amigos de Nampula</h2>
-            <div id="friendsList" style="display:grid;gap:10px;"></div>
+            <h2 style="margin:0 0 8px;">👥 Amigos cadastrados</h2>
+            <input id="friendSearchInput" type="text" placeholder="Pesquisar cadastro por @username, nome ou distrito..." />
+            <div id="friendsList" style="display:grid;gap:10px;margin-top:12px;"></div>
           </div>
         </div>
 
@@ -567,7 +569,8 @@
       "ow_v4_accounts", "ow_v4_session", "ow_v4_posts", "ow_v4_friends", "ow_v4_threads",
       "ow_v5_accounts", "ow_v5_session", "ow_v5_posts", "ow_v5_friends", "ow_v5_threads",
       "ow_v6_accounts", "ow_v6_session", "ow_v6_posts", "ow_v6_friends", "ow_v6_threads",
-      "ow_v7_accounts", "ow_v7_session", "ow_v7_posts", "ow_v7_friends", "ow_v7_threads", "ow_v7_banned"
+      "ow_v7_accounts", "ow_v7_session", "ow_v7_posts", "ow_v7_friends", "ow_v7_threads", "ow_v7_banned",
+      "ow_v8_accounts", "ow_v8_session", "ow_v8_posts", "ow_v8_friends", "ow_v8_threads", "ow_v8_banned"
     ];
     LEGACY_KEYS.forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
 
@@ -580,19 +583,14 @@
     const GROUPS = ["Geral", "Comércio", "Estudantes", "Cultura"];
     const EMOJIS = ["👍", "❤️", "😂", "😮", "🔥", "🇲🇿", "👏", "🎉"];
     const BANNED_TERMS = ["idiota", "burro", "estúpido", "merda", "burlas", "scam", "porno", "pornografia"];
-    const CONTACTS = [
-      { id: "amelia", fullName: "Amélia Mucavel", username: "amelia_nacala", district: "Nacala Porto", birthYear: 1998, gender: "Feminino", marital: "Solteiro(a)", phone: "+258 84 000 0001", gallery: [] },
-      { id: "helder", fullName: "Hélder Nhantumbo", username: "helder_ilha", district: "Ilha de Moçambique", birthYear: 1995, gender: "Masculino", marital: "Casado(a)", phone: "+258 84 000 0002", gallery: [] },
-      { id: "sonia", fullName: "Sónia Macuácua", username: "sonia_monapo", district: "Monapo", birthYear: 2000, gender: "Feminino", marital: "Solteiro(a)", phone: "+258 84 000 0003", gallery: [] }
-    ];
 
     const KEYS = {
-      accounts: "ow_v8_accounts",
-      session: "ow_v8_session",
-      posts: "ow_v8_posts",
-      friends: "ow_v8_friends",
-      threads: "ow_v8_threads",
-      banned: "ow_v8_banned"
+      accounts: "ow_v9_accounts",
+      session: "ow_v9_session",
+      posts: "ow_v9_posts",
+      friendsMap: "ow_v9_friends_map",
+      threads: "ow_v9_threads",
+      banned: "ow_v9_banned"
     };
 
     let mem = {};
@@ -604,14 +602,15 @@
     let accounts = storeGet(KEYS.accounts, []);
     let currentUser = storeGet(KEYS.session, null);
     let posts = storeGet(KEYS.posts, []);
-    let friends = storeGet(KEYS.friends, []);
+    let friendsMap = storeGet(KEYS.friendsMap, {}); // { [username]: [friendUsername, ...] }
     let threads = storeGet(KEYS.threads, {});
     let banned = storeGet(KEYS.banned, []);
 
     let pendingSignup = null;
     let viewingUserKey = null;
-    let activeThreadId = CONTACTS[0].id;
+    let activeThreadId = null;
     let activeGroup = null;
+    let feedScope = "friends"; // "friends" | "all"
     let draftMedia = { type: null, url: null };
     let liveStream = null;
     let recorder = null;
@@ -657,10 +656,14 @@
       r.readAsDataURL(file);
     };
 
+    const getFriendsOf = (username) => friendsMap[normUser(username)] || [];
+    const areFriends = (a, b) => getFriendsOf(a).includes(normUser(b));
+    const pairKey = (a, b) => [normUser(a), normUser(b)].sort().join("__");
+
     function saveData() {
       storeSet(KEYS.accounts, accounts);
       storeSet(KEYS.posts, posts);
-      storeSet(KEYS.friends, friends);
+      storeSet(KEYS.friendsMap, friendsMap);
       storeSet(KEYS.threads, threads);
       storeSet(KEYS.banned, banned);
       if (currentUser) storeSet(KEYS.session, currentUser);
@@ -675,6 +678,8 @@
       }
       accounts = accounts.filter(a => normUser(a.username) !== u);
       posts = posts.filter(p => normUser(p.authorUsername) !== u);
+      delete friendsMap[u];
+      Object.keys(friendsMap).forEach(k => { friendsMap[k] = friendsMap[k].filter(x => x !== u); });
       currentUser = null;
       viewingUserKey = null;
       storeDel(KEYS.session);
@@ -691,21 +696,6 @@
       s.add(new Option("Seleciona o distrito...", ""));
       f.add(new Option("Todos os 23 distritos", "ALL"));
       DISTRICTS_23.forEach(d => { s.add(new Option(d, d)); f.add(new Option(d, d)); });
-    }
-
-    function seed() {
-      if (!posts.length) {
-        posts = [{
-          id: makeId(), authorUsername: "othueela", authorFullName: "OTHUEELA WAMPHULA",
-          district: "Nampula (Cidade/Distrito)", group: "Geral", avatar: avatarSvg("OW"),
-          text: "Bem-vindo ao OTHUEELA WAMPHULA! Veja todas as publicações, fotos novas e vídeos dos 23 distritos. 🇲🇿",
-          mediaType: null, mediaUrl: null, reactions: { "👍": 4, "❤️": 2 }, comments: [], createdAt: new Date().toISOString()
-        }];
-      }
-      CONTACTS.forEach(c => {
-        if (!threads[c.id]) threads[c.id] = [{ sender: "@" + c.username, mine: false, text: `Olá! Como estão as coisas em ${c.district}?`, time: "Agora" }];
-      });
-      saveData();
     }
 
     function syncGate() {
@@ -732,13 +722,15 @@
         document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
       });
       if (tab === "perfil") renderProfile();
-      if (tab === "feed") { renderMediaStrip(); renderFeed(); }
+      if (tab === "feed") { renderFeedScopeButtons(); renderMediaStrip(); renderFeed(); }
+      if (tab === "amigos") renderFriends();
+      if (tab === "papo") renderPapo();
+      if (tab === "videos") renderVideos();
     }
 
     function visitProfile(usernameOrId) {
       viewingUserKey = usernameOrId;
       openTab("perfil");
-      document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === "perfil"));
     }
 
     function resolveProfileTarget() {
@@ -746,9 +738,7 @@
         return { person: currentUser, isOwner: true };
       }
       const acc = accounts.find(a => normUser(a.username) === normUser(viewingUserKey));
-      if (acc) return { person: acc, isOwner: false };
-      const c = CONTACTS.find(x => x.id === viewingUserKey || normUser(x.username) === normUser(viewingUserKey));
-      return { person: c || currentUser, isOwner: !c };
+      return { person: acc || currentUser, isOwner: !acc };
     }
 
     function renderProfile() {
@@ -843,6 +833,7 @@
       }
       if (!fullName) return setFeedback("O nome completo é obrigatório.", true);
       if (!/^[a-z0-9._]{3,20}$/.test(username)) return setFeedback("Username obrigatório (3-20 letras, números, . ou _).", true);
+      if (accounts.some(a => normUser(a.username) === username)) return setFeedback("Este @username já está registado.", true);
       if (!district) return setFeedback("Escolhe o distrito da província de Nampula.", true);
       if (phone.replace(/\D/g, "").length < 8) return setFeedback("Número de telefone obrigatório e válido.", true);
       const yearNum = Number(birthYear);
@@ -924,8 +915,35 @@
       saveData(); renderProfile(); toast("Foto guardada no perfil!");
     }));
 
+    function renderFeedScopeButtons() {
+      document.getElementById("feedScopeFriendsBtn").className = `btn ${feedScope === "friends" ? "btn-primary" : "btn-soft"} btn-sm`;
+      document.getElementById("feedScopeAllBtn").className = `btn ${feedScope === "all" ? "btn-primary" : "btn-soft"} btn-sm`;
+    }
+
+    document.getElementById("feedScopeFriendsBtn").addEventListener("click", () => {
+      feedScope = "friends";
+      renderFeedScopeButtons(); renderMediaStrip(); renderFeed();
+    });
+    document.getElementById("feedScopeAllBtn").addEventListener("click", () => {
+      feedScope = "all";
+      renderFeedScopeButtons(); renderMediaStrip(); renderFeed();
+    });
+
+    function getScopedPosts() {
+      const dist = document.getElementById("districtFilter").value || "ALL";
+      const myFriends = getFriendsOf(currentUser.username);
+      const allowed = new Set([normUser(currentUser.username), ...myFriends]);
+      return posts.filter(p => {
+        const matchDist = dist === "ALL" || p.district === dist;
+        const matchGroup = !activeGroup || p.group === activeGroup;
+        const matchScope = feedScope === "all" || allowed.has(normUser(p.authorUsername));
+        return matchDist && matchGroup && matchScope;
+      });
+    }
+
     function renderMediaStrip() {
-      const mediaPosts = posts.filter(p => p.mediaType === "image" || p.mediaType === "video").slice(0, 6);
+      const scoped = getScopedPosts();
+      const mediaPosts = scoped.filter(p => p.mediaType === "image" || p.mediaType === "video").slice(0, 6);
       const box = document.getElementById("mediaStrip");
       box.innerHTML = mediaPosts.length
         ? mediaPosts.map(m => `
@@ -934,12 +952,15 @@
               <span class="strip-badge">${m.mediaType === "video" ? "🎬 Vídeo" : "📷 Foto"}</span>
             </div>
           `).join("")
-        : `<div class="muted" style="grid-column:1/-1;">Ainda não há fotos novas nem vídeos. Publica o primeiro abaixo!</div>`;
+        : `<div class="muted" style="grid-column:1/-1;">Sem fotos novas nem vídeos neste filtro.</div>`;
     }
 
     function renderFeed() {
-      const dist = document.getElementById("districtFilter").value || "ALL";
-      const list = posts.filter(p => (dist === "ALL" || p.district === dist) && (!activeGroup || p.group === activeGroup));
+      const list = getScopedPosts();
+      const emptyMsg = feedScope === "friends" && getFriendsOf(currentUser.username).length === 0
+        ? `<div class="card"><p class="muted" style="margin:0 0 8px;">Ainda não tens amigos cadastrados. Vai a <strong>Amigos</strong> e clica em <strong>Tornar amigo</strong>.</p><button class="btn btn-primary btn-sm" onclick="openTab('amigos')">Ir para Amigos</button></div>`
+        : `<div class="card"><p class="muted">Sem publicações neste filtro.</p></div>`;
+
       document.getElementById("feedList").innerHTML = list.map(p => `
         <article class="card">
           <div class="row" style="cursor:pointer;" onclick="visitProfile('${esc(p.authorUsername)}')">
@@ -965,11 +986,11 @@
             </div>
           </div>
         </article>
-      `).join("") || `<div class="card"><p class="muted">Sem publicações neste filtro.</p></div>`;
+      `).join("") || emptyMsg;
     }
 
     function renderVideos() {
-      const vids = posts.filter(p => p.mediaType === "video");
+      const vids = getScopedPosts().filter(p => p.mediaType === "video");
       document.getElementById("videosList").innerHTML = vids.map(v => `
         <article class="card" style="box-shadow:none;border:1px solid var(--line);">
           <div style="font-weight:800;margin-bottom:6px;">@${esc(v.authorUsername)} • ${esc(v.district)}</div>
@@ -978,15 +999,48 @@
       `).join("") || `<p class="muted">Ainda não há vídeos publicados.</p>`;
     }
 
+    function tornarAmigo(targetUsername) {
+      const me = normUser(currentUser.username);
+      const other = normUser(targetUsername);
+      if (!other || me === other) return;
+
+      friendsMap[me] = friendsMap[me] || [];
+      friendsMap[other] = friendsMap[other] || [];
+
+      const already = friendsMap[me].includes(other);
+      if (already) {
+        friendsMap[me] = friendsMap[me].filter(x => x !== other);
+        friendsMap[other] = friendsMap[other].filter(x => x !== me);
+        toast(`Deixaram de ser amigos (@${other}).`);
+      } else {
+        friendsMap[me].push(other);
+        friendsMap[other].push(me);
+        toast(`Agora és amigo de @${other}!`);
+      }
+      saveData();
+      renderFriends();
+      renderMediaStrip();
+      renderFeed();
+      renderPapo();
+    }
+
     function renderFriends() {
+      if (!currentUser) return;
+      const q = (document.getElementById("friendSearchInput").value || "").trim().toLowerCase().replace(/^@+/, "");
       const others = accounts.filter(a => normUser(a.username) !== normUser(currentUser.username));
-      const directory = [...others.map(a => ({ id: a.username, username: a.username, fullName: a.fullName, district: a.district })), ...CONTACTS];
-      document.getElementById("friendsList").innerHTML = directory.map(c => {
-        const isF = friends.includes(c.id);
+      const filtered = others.filter(a =>
+        !q ||
+        normUser(a.username).includes(q) ||
+        a.fullName.toLowerCase().includes(q) ||
+        a.district.toLowerCase().includes(q)
+      );
+
+      document.getElementById("friendsList").innerHTML = filtered.map(c => {
+        const isF = areFriends(currentUser.username, c.username);
         return `
           <div class="row-between" style="border:1px solid var(--line);padding:10px;border-radius:10px;">
             <div class="row" style="cursor:pointer;" onclick="visitProfile('${esc(c.username)}')">
-              <img class="avatar" src="${avatarSvg(c.fullName)}" alt="" />
+              <img class="avatar" src="${c.photo || avatarSvg(c.fullName)}" alt="" />
               <div>
                 <div style="font-weight:700;">@${esc(c.username)}</div>
                 <div class="muted">${esc(c.fullName)} • ${esc(c.district)}</div>
@@ -994,12 +1048,14 @@
             </div>
             <div class="row">
               <button class="btn btn-soft btn-sm" onclick="visitProfile('${esc(c.username)}')">Ver perfil</button>
-              <button class="btn ${isF ? "btn-soft" : "btn-primary"} btn-sm" onclick="toggleFriend('${esc(c.id)}')">${isF ? "Amigo ✓" : "Adicionar"}</button>
+              <button class="btn ${isF ? "btn-soft" : "btn-primary"} btn-sm" onclick="tornarAmigo('${esc(c.username)}')">${isF ? "Amigo ✓" : "Tornar amigo"}</button>
             </div>
           </div>
         `;
-      }).join("");
+      }).join("") || `<p class="muted">Nenhum cadastro encontrado para esta pesquisa.</p>`;
     }
+
+    document.getElementById("friendSearchInput").addEventListener("input", renderFriends);
 
     function renderGroups() {
       document.getElementById("groupsList").innerHTML = [
@@ -1009,19 +1065,36 @@
     }
 
     function renderPapo() {
-      document.getElementById("threadList").innerHTML = CONTACTS.map(c => `
-        <button type="button" class="thread-item ${c.id === activeThreadId ? "active" : ""}" onclick="activeThreadId='${c.id}';renderPapo();">
-          <img class="avatar" src="${avatarSvg(c.fullName)}" alt="" />
+      if (!currentUser) return;
+      const myFriends = getFriendsOf(currentUser.username);
+      const friendAccounts = accounts.filter(a => myFriends.includes(normUser(a.username)));
+      if (!friendAccounts.length) {
+        document.getElementById("threadList").innerHTML = `<div class="muted">Torna-te amigo de alguém para conversar no Papo.</div>`;
+        document.getElementById("activeThreadName").textContent = "Sem amigos no Papo";
+        document.getElementById("papoMessages").innerHTML = "";
+        return;
+      }
+      if (!activeThreadId || !friendAccounts.some(a => normUser(a.username) === normUser(activeThreadId))) {
+        activeThreadId = normUser(friendAccounts[0].username);
+      }
+
+      document.getElementById("threadList").innerHTML = friendAccounts.map(c => `
+        <button type="button" class="thread-item ${normUser(c.username) === normUser(activeThreadId) ? "active" : ""}" onclick="activeThreadId='${esc(c.username)}';renderPapo();">
+          <img class="avatar" src="${c.photo || avatarSvg(c.fullName)}" alt="" />
           <div><div style="font-weight:700;font-size:0.9rem;">@${esc(c.username)} <span class="dot-online"></span></div><div class="muted">${esc(c.district)}</div></div>
         </button>
       `).join("");
-      const active = CONTACTS.find(c => c.id === activeThreadId) || CONTACTS[0];
-      document.getElementById("activeThreadAvatar").src = avatarSvg(active.fullName);
+
+      const active = friendAccounts.find(c => normUser(c.username) === normUser(activeThreadId)) || friendAccounts[0];
+      activeThreadId = normUser(active.username);
+      document.getElementById("activeThreadAvatar").src = active.photo || avatarSvg(active.fullName);
       document.getElementById("activeThreadName").textContent = `@${active.username} (${active.fullName})`;
-      const msgs = threads[active.id] || [];
+
+      const key = pairKey(currentUser.username, active.username);
+      const msgs = threads[key] || [];
       const box = document.getElementById("papoMessages");
       box.innerHTML = msgs.map(m => `
-        <div class="msg-row ${m.mine ? "mine" : ""}">
+        <div class="msg-row ${normUser(m.sender) === normUser(currentUser.username) ? "mine" : ""}">
           <div class="msg-bubble">
             ${m.text ? `<div>${esc(m.text)}</div>` : ""}
             ${m.photo ? `<img src="${m.photo}" alt="" />` : ""}
@@ -1049,7 +1122,6 @@
       p.comments.push({ author: currentUser.username, text: txt });
       saveData(); renderFeed();
     }
-    function toggleFriend(id) { friends = friends.includes(id) ? friends.filter(x => x !== id) : [...friends, id]; saveData(); renderFriends(); }
     function setGroup(g) { activeGroup = g; renderGroups(); renderFeed(); openTab("feed"); }
 
     document.querySelectorAll(".nav-tab").forEach(b => b.addEventListener("click", () => openTab(b.dataset.tab)));
@@ -1079,9 +1151,11 @@
     });
 
     const pushPapoMsg = (payload) => {
+      if (!activeThreadId) return toast("Escolhe um amigo no Papo.");
       if (payload.text && violatesContentRules(payload.text)) return removeUserForRuleViolation("mensagem proibida");
-      threads[activeThreadId] = threads[activeThreadId] || [];
-      threads[activeThreadId].push({ sender: "@" + currentUser.username, mine: true, time: new Date().toLocaleTimeString("pt-MZ", { hour: "2-digit", minute: "2-digit" }), ...payload });
+      const key = pairKey(currentUser.username, activeThreadId);
+      threads[key] = threads[key] || [];
+      threads[key].push({ sender: currentUser.username, time: new Date().toLocaleTimeString("pt-MZ", { hour: "2-digit", minute: "2-digit" }), ...payload });
       saveData(); renderPapo();
     };
     document.getElementById("papoSendBtn").addEventListener("click", () => { const inp = document.getElementById("papoInput"); if (!inp.value.trim()) return; pushPapoMsg({ text: inp.value.trim() }); inp.value = ""; });
@@ -1119,9 +1193,9 @@
     populateDistricts();
     renderEmojis("postEmojis", "postInput");
     renderEmojis("papoEmojis", "papoInput");
-    seed();
+    renderGroups();
     syncGate();
-    if (currentUser) { renderMediaStrip(); renderFeed(); renderVideos(); renderFriends(); renderGroups(); renderPapo(); }
+    if (currentUser) { renderFeedScopeButtons(); renderMediaStrip(); renderFeed(); renderVideos(); renderFriends(); renderPapo(); }
   </script>
 </body>
 </html>
