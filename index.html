@@ -9,7 +9,6 @@
   <title>OTHUEELA WAMPHULA</title>
   <style>
     :root {
-      /* Paleta inspirada no ícone OW (azul, verde e dourado/âmbar) */
       --bg: #eef5f3;
       --surface: #ffffff;
       --surface-2: #e3eee9;
@@ -48,7 +47,7 @@
     }
     .gate-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 430px;
       background: var(--surface);
       border-radius: 18px;
       box-shadow: 0 16px 38px rgba(9, 61, 112, 0.24);
@@ -87,6 +86,22 @@
       background: linear-gradient(135deg, var(--primary), var(--accent));
       color: #fff;
       box-shadow: 0 2px 6px rgba(9, 61, 112, 0.2);
+    }
+    .sms-box {
+      background: var(--gold-soft);
+      border: 1px solid rgba(217, 138, 28, 0.45);
+      color: #6f4000;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+    .otp-code {
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      color: var(--primary-dark);
+      margin-top: 4px;
     }
 
     /* Barra superior após entrar */
@@ -176,7 +191,6 @@
       background: linear-gradient(135deg, var(--primary), var(--accent));
       color: #fff;
     }
-    .btn-primary:hover { filter: brightness(0.95); }
     .btn-soft { background: var(--surface-2); color: var(--ink); }
     .btn-live { background: var(--live); color: #fff; }
     .btn-sm { padding: 6px 10px; font-size: 0.82rem; border-radius: 8px; }
@@ -203,7 +217,6 @@
     .comments-box { margin-top: 10px; display: flex; flex-direction: column; gap: 7px; }
     .comment-item { background: var(--surface-2); border-radius: 10px; padding: 8px 10px; font-size: 0.88rem; }
 
-    /* Papo estilo Messenger / Facebook */
     .messenger-grid {
       display: grid;
       grid-template-columns: 240px 1fr;
@@ -280,6 +293,7 @@
         <button type="button" id="showSignupBtn">Criar conta</button>
       </div>
 
+      <!-- Entrar -->
       <form id="loginForm">
         <label for="loginName">Nome</label>
         <input id="loginName" type="text" required placeholder="O teu nome" />
@@ -290,9 +304,13 @@
         <button class="btn btn-primary" type="submit" style="width:100%;margin-top:16px;">Entrar</button>
       </form>
 
+      <!-- Criar conta (Passo 1: Dados + Telemóvel) -->
       <form id="signupForm" class="hidden">
         <label for="signupName">Nome</label>
         <input id="signupName" type="text" required placeholder="Ex.: Yara Rodrigo" />
+
+        <label for="signupPhone">Número de telemóvel</label>
+        <input id="signupPhone" type="tel" required placeholder="Ex.: +258 86 150 2734" />
 
         <label for="signupPass">Palavra-passe</label>
         <input id="signupPass" type="password" required minlength="4" placeholder="Cria uma palavra-passe" />
@@ -303,12 +321,29 @@
         <label for="signupPhoto">Foto de perfil (opcional)</label>
         <input id="signupPhoto" type="file" accept="image/*" />
 
-        <button class="btn btn-primary" type="submit" style="width:100%;margin-top:16px;">Criar conta e entrar</button>
+        <button class="btn btn-primary" type="submit" style="width:100%;margin-top:16px;">Enviar código de validação</button>
+      </form>
+
+      <!-- Criar conta (Passo 2: Validar código SMS) -->
+      <form id="verifyForm" class="hidden">
+        <div class="sms-box">
+          <div>SMS de validação enviado para <strong id="verifyPhoneLabel"></strong>:</div>
+          <div class="otp-code" id="simulatedOtpCode">------</div>
+          <div class="muted" style="margin-top:4px;">(Simulação local para GitHub Pages; SMS real requer backend.)</div>
+        </div>
+
+        <label for="verifyInput">Introduz o código de 6 dígitos</label>
+        <input id="verifyInput" type="text" inputmode="numeric" maxlength="6" required placeholder="000000" />
+
+        <div class="row" style="margin-top:14px;">
+          <button class="btn btn-primary" type="submit" style="flex:1;">Validar e criar conta</button>
+          <button class="btn btn-soft" type="button" id="backSignupBtn">Voltar</button>
+        </div>
       </form>
     </div>
   </section>
 
-  <!-- APLICAÇÃO (SÓ APARECE DEPOIS DE ENTRAR OU CRIAR CONTA) -->
+  <!-- APLICAÇÃO (SÓ APARECE DEPOIS DE ENTRAR OU VALIDAR CONTA) -->
   <div id="appShell" class="hidden">
     <header class="topbar">
       <div class="topbar-inner">
@@ -343,6 +378,7 @@
               <span id="sideDistrict" class="pill"></span>
             </div>
           </div>
+          <div id="sidePhone" class="muted" style="margin-top:8px;"></div>
           <label style="margin-top:12px;">Filtrar por distrito</label>
           <select id="districtFilter"></select>
         </div>
@@ -356,7 +392,7 @@
               <div>
                 <h2 id="inicioGreeting" style="margin:0;"></h2>
                 <span id="inicioDistrict" class="pill"></span>
-                <div class="muted" style="margin-top:4px;">OTHUEELA WAMPHULA • Rede social dos 23 distritos de Nampula.</div>
+                <div class="muted" style="margin-top:4px;">Conta validada por telemóvel • 23 distritos de Nampula.</div>
               </div>
             </div>
             <div class="row" style="flex-wrap:wrap;">
@@ -464,39 +500,4 @@
       </section>
 
       <aside class="col-right">
-        <div class="card">
-          <h3 style="margin:0 0 6px;">OTHUEELA WAMPHULA</h3>
-          <p class="muted" style="margin:0;">23 distritos de Nampula ligados num só espaço.</p>
-        </div>
-      </aside>
-    </main>
-  </div>
-
-  <div id="toast" class="toast"></div>
-
-  <script>
-    const DISTRICTS_23 = [
-      "Angoche", "Eráti", "Ilha de Moçambique", "Lalaua", "Larde", "Liúpo",
-      "Malema", "Meconta", "Mecubúri", "Memba", "Mogincual", "Mogovolas",
-      "Moma", "Monapo", "Mossuril", "Muecate", "Murrupula", "Nacala-a-Velha",
-      "Nacala Porto", "Nampula (Cidade/Distrito)", "Nacaroa", "Rapale", "Ribáuè"
-    ];
-    const GROUPS = ["Geral", "Comércio", "Estudantes", "Cultura"];
-    const EMOJIS = ["👍", "❤️", "😂", "😮", "🔥", "🇲🇿", "👏", "🎉"];
-    const CONTACTS = [
-      { id: "amelia", name: "Amélia Mucavel", district: "Nacala Porto" },
-      { id: "helder", name: "Hélder Nhantumbo", district: "Ilha de Moçambique" },
-      { id: "sonia", name: "Sónia Macuácua", district: "Monapo" }
-    ];
-
-    const KEYS = {
-      accounts: "ow_v1_accounts",
-      session: "ow_v1_session",
-      posts: "ow_v1_posts",
-      friends: "ow_v1_friends",
-      threads: "ow_v1_threads"
-    };
-
-    let accounts = JSON.parse(localStorage.getItem(KEYS.accounts) || "[]");
-    let currentUser = JSON.parse(localStorage.getItem(KEYS.session) || "null");
-    let posts = JSON.parse(localStorage.getItem(KEYS
+   
