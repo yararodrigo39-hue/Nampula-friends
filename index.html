@@ -3,22 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1877f2" />
-  <title>Nampula Friends — Rede Social</title>
+  <meta name="theme-color" content="#0d4f8b" />
+  <link rel="icon" href="icon-ow.jpg" />
+  <link rel="apple-touch-icon" href="icon-ow.jpg" />
+  <title>OTHUEELA WAMPHULA</title>
   <style>
     :root {
-      --bg: #f0f2f5;
+      /* Paleta inspirada no ícone OW (azul, verde e dourado/âmbar) */
+      --bg: #eef5f3;
       --surface: #ffffff;
-      --surface-2: #e4e6eb;
-      --ink: #050505;
-      --muted: #65676b;
-      --line: #dadde1;
-      --primary: #1877f2;
-      --primary-dark: #145dbf;
-      --accent: #1f7a38;
-      --live: #e41e3f;
+      --surface-2: #e3eee9;
+      --ink: #0f2438;
+      --muted: #4e677a;
+      --line: #c9ddd6;
+      --primary: #0f5ea8;
+      --primary-dark: #093d70;
+      --accent: #137a55;
+      --gold: #d98a1c;
+      --gold-soft: #fff3dc;
+      --live: #d62839;
       --radius: 12px;
-      --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      --shadow: 0 4px 16px rgba(15, 36, 56, 0.08);
     }
 
     * { box-sizing: border-box; }
@@ -28,18 +33,75 @@
       background: var(--bg);
       color: var(--ink);
     }
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 0.86rem; }
+    .row { display: flex; align-items: center; gap: 10px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 
-    /* Barra superior estilo Facebook */
+    /* Ecrã inicial: APENAS entrar / criar conta */
+    .gate-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--accent) 65%, var(--gold) 140%);
+    }
+    .gate-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border-radius: 18px;
+      box-shadow: 0 16px 38px rgba(9, 61, 112, 0.24);
+      padding: 24px;
+      border-top: 5px solid var(--gold);
+    }
+    .gate-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .logo {
+      width: 44px; height: 44px; border-radius: 50%;
+      object-fit: cover; border: 2px solid var(--gold);
+      background: var(--surface-2); flex-shrink: 0;
+    }
+    .gate-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .gate-switch button {
+      border: none;
+      background: transparent;
+      padding: 9px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .gate-switch button.active {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(9, 61, 112, 0.2);
+    }
+
+    /* Barra superior após entrar */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
-      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      background: linear-gradient(90deg, var(--primary-dark) 0%, var(--primary) 55%, var(--accent) 100%);
+      color: #fff;
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 2px 10px rgba(9, 61, 112, 0.18);
     }
+    .topbar .muted { color: rgba(255, 255, 255, 0.85); }
     .topbar-inner {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
       padding: 8px 14px;
       display: flex;
@@ -48,41 +110,26 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    .brand-group { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 220px; }
-    .logo {
-      width: 40px; height: 40px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 1rem;
-      flex-shrink: 0;
-    }
-    .search-box {
-      flex: 1; max-width: 280px;
-      background: var(--bg); border: none; border-radius: 999px;
-      padding: 9px 14px; font-size: 0.92rem;
-    }
-    .nav-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+    .nav-tabs { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
     .nav-tab {
-      border: none; background: transparent; color: var(--muted);
-      font-weight: 700; font-size: 0.9rem; padding: 9px 14px;
-      border-radius: 10px; cursor: pointer; position: relative;
+      border: none; background: transparent; color: rgba(255, 255, 255, 0.88);
+      font-weight: 700; font-size: 0.9rem; padding: 9px 12px;
+      border-radius: 10px; cursor: pointer;
     }
-    .nav-tab.active { color: var(--primary); background: rgba(24, 119, 242, 0.1); }
-    .badge-count {
-      background: var(--live); color: #fff; font-size: 0.72rem;
-      padding: 1px 6px; border-radius: 999px; margin-left: 4px;
-    }
+    .nav-tab:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+    .nav-tab.active { color: var(--ink); background: var(--gold); }
 
-    /* Layout 3 colunas */
+    /* Layout */
     .layout {
-      max-width: 1280px;
-      margin: 14px auto 70px;
+      max-width: 1320px;
+      margin: 16px auto 70px;
       padding: 0 12px;
       display: grid;
-      grid-template-columns: 270px minmax(0, 1fr) 290px;
+      grid-template-columns: 260px minmax(0, 1fr) 280px;
       gap: 16px;
       align-items: start;
     }
-    @media (max-width: 1020px) {
+    @media (max-width: 1040px) {
       .layout { grid-template-columns: 1fr; }
       .col-left, .col-right { display: none; }
     }
@@ -93,305 +140,337 @@
       box-shadow: var(--shadow);
       padding: 14px;
       margin-bottom: 14px;
+      border: 1px solid var(--line);
     }
-    .muted { color: var(--muted); font-size: 0.86rem; }
-    .row { display: flex; align-items: center; gap: 10px; }
-    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .hidden { display: none !important; }
 
     .avatar {
       width: 40px; height: 40px; border-radius: 50%;
       object-fit: cover; background: var(--surface-2); flex-shrink: 0;
+      border: 2px solid var(--accent);
     }
-    .avatar-lg { width: 96px; height: 96px; border: 4px solid #fff; }
-    .cover-box {
-      height: 150px; border-radius: 10px; overflow: hidden;
-      background: linear-gradient(120deg, var(--primary), var(--accent));
-      margin-bottom: -44px;
+    .avatar-lg { width: 86px; height: 86px; border: 3px solid var(--gold); }
+    .pill {
+      display: inline-block; background: var(--gold-soft); color: #8c5200;
+      border: 1px solid rgba(217, 138, 28, 0.35);
+      font-size: 0.76rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
     }
-    .cover-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    /* Stories */
-    .stories {
-      display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px;
-    }
-    .story {
-      flex: 0 0 118px; height: 175px; border-radius: 12px;
-      position: relative; overflow: hidden; background: #1c2430;
-      color: #fff; cursor: pointer; display: flex; flex-direction: column;
-      justify-content: flex-end; padding: 10px; font-size: 0.8rem; font-weight: 700;
-    }
-    .story img.bg-media {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.72;
-    }
-    .story > span { position: relative; z-index: 2; text-shadow: 0 1px 4px rgba(0,0,0,0.8); }
-    .story-add { background: var(--surface-2); color: var(--ink); justify-content: center; align-items: center; text-align: center; }
-
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin: 10px 0 4px; }
     input, select, textarea {
       width: 100%; border: 1px solid var(--line); border-radius: 10px;
       padding: 10px 12px; font-family: inherit; font-size: 0.94rem; background: var(--surface);
+      color: var(--ink);
     }
-    textarea { min-height: 76px; resize: vertical; }
-    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin: 8px 0 4px; }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(15, 94, 168, 0.22);
+      border-color: var(--primary);
+    }
+    textarea { min-height: 74px; resize: vertical; }
 
     .btn {
-      border: none; border-radius: 8px; padding: 9px 12px;
-      font-weight: 700; font-size: 0.88rem; cursor: pointer;
+      border: none; border-radius: 10px; padding: 10px 13px;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+    }
+    .btn-primary:hover { filter: brightness(0.95); }
     .btn-soft { background: var(--surface-2); color: var(--ink); }
     .btn-live { background: var(--live); color: #fff; }
-    .btn-sm { padding: 6px 10px; font-size: 0.82rem; }
+    .btn-sm { padding: 6px 10px; font-size: 0.82rem; border-radius: 8px; }
 
     .emoji-row { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 8px; }
     .emoji-chip {
-      border: 1px solid var(--line); background: var(--bg);
+      border: 1px solid var(--line); background: var(--surface-2);
       border-radius: 8px; padding: 4px 7px; cursor: pointer;
     }
-
-    .media-frame { margin-top: 10px; border-radius: 10px; overflow: hidden; background: #000; }
+    .media-frame { margin-top: 10px; border-radius: 10px; overflow: hidden; background: #091826; }
     .media-frame img, .media-frame video { width: 100%; max-height: 430px; object-fit: cover; display: block; }
 
-    /* Reações */
     .reaction-bar {
       display: flex; gap: 4px; flex-wrap: wrap;
       border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
       padding: 6px 0; margin-top: 10px;
     }
     .react-btn {
-      flex: 1; min-width: 58px; border: none; background: transparent;
+      flex: 1; min-width: 60px; border: none; background: transparent;
       padding: 7px 6px; border-radius: 8px; font-weight: 700; font-size: 0.84rem;
       cursor: pointer; color: var(--muted);
     }
-    .react-btn:hover, .react-btn.active { background: var(--bg); color: var(--primary); }
+    .react-btn:hover { background: var(--surface-2); color: var(--primary); }
+    .comments-box { margin-top: 10px; display: flex; flex-direction: column; gap: 7px; }
+    .comment-item { background: var(--surface-2); border-radius: 10px; padding: 8px 10px; font-size: 0.88rem; }
 
-    .comments-box { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
-    .comment-item { background: var(--bg); border-radius: 10px; padding: 8px 10px; font-size: 0.88rem; }
-
-    .chat-box {
-      max-height: 340px; overflow-y: auto; display: flex; flex-direction: column;
-      gap: 8px; padding: 10px; background: var(--bg); border-radius: 10px; margin-bottom: 10px;
+    /* Papo estilo Messenger / Facebook */
+    .messenger-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 12px;
+      min-height: 460px;
     }
-    .bubble { background: #fff; padding: 8px 12px; border-radius: 12px; max-width: 85%; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
-    .bubble.mine { align-self: flex-end; background: #d9eaff; }
-    .bubble audio { width: 100%; height: 32px; margin-top: 4px; }
+    @media (max-width: 720px) {
+      .messenger-grid { grid-template-columns: 1fr; }
+    }
+    .thread-list {
+      border-right: 1px solid var(--line);
+      padding-right: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .thread-item {
+      display: flex; align-items: center; gap: 9px; padding: 8px;
+      border-radius: 10px; cursor: pointer; border: none; background: transparent; text-align: left;
+    }
+    .thread-item.active, .thread-item:hover { background: var(--surface-2); border-left: 3px solid var(--gold); }
+    .dot-online {
+      width: 10px; height: 10px; border-radius: 50%; background: var(--accent);
+      display: inline-block; margin-left: 4px;
+    }
+    .chat-panel { display: flex; flex-direction: column; }
+    .chat-messages {
+      flex: 1; min-height: 290px; max-height: 360px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 8px; padding: 12px;
+      background: var(--bg); border-radius: 12px; margin-bottom: 10px;
+    }
+    .msg-row { display: flex; align-items: flex-end; gap: 7px; }
+    .msg-row.mine { flex-direction: row-reverse; }
+    .msg-bubble {
+      padding: 9px 13px; border-radius: 18px; max-width: 76%;
+      background: var(--surface-2); color: var(--ink); font-size: 0.92rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+    .msg-row.mine .msg-bubble {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+    }
+    .msg-bubble audio { width: 210px; max-width: 100%; height: 32px; margin-top: 4px; }
+    .msg-bubble img { max-width: 220px; border-radius: 10px; margin-top: 4px; display: block; }
+    .composer-pill {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 5px 8px 5px 14px;
+    }
+    .composer-pill input { border: none; background: transparent; padding: 6px; outline: none; }
 
-    .auth-card { max-width: 500px; margin: 28px auto; padding: 0 14px; }
-    .pill { display: inline-block; background: #e7f3ff; color: var(--primary); font-size: 0.76rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
     .toast {
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
-      background: #111; color: #fff; padding: 10px 16px; border-radius: 999px;
+      background: var(--primary-dark); color: #fff; border: 1px solid var(--gold);
+      padding: 10px 16px; border-radius: 999px;
       font-size: 0.88rem; font-weight: 600; opacity: 0; pointer-events: none; transition: 0.2s; z-index: 99;
     }
     .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand-group">
-        <div class="logo">NF</div>
-        <input id="globalSearch" class="search-box" type="search" placeholder="Pesquisar em Nampula Friends..." />
-      </div>
-      <nav class="nav-tabs" id="navTabs">
-        <button class="nav-tab active" data-tab="feed">Feed</button>
-        <button class="nav-tab" data-tab="friends">Amigos</button>
-        <button class="nav-tab" data-tab="groups">Grupos</button>
-        <button class="nav-tab" data-tab="live">Live</button>
-        <button class="nav-tab" data-tab="chat">Chat</button>
-        <button class="nav-tab" data-tab="alerts">Alertas <span id="alertBadge" class="badge-count">0</span></button>
-        <button class="nav-tab" data-tab="profile">Perfil</button>
-      </nav>
-    </div>
-  </header>
-
-  <!-- REGISTO -->
-  <section id="authWrap" class="auth-card">
-    <div class="card">
-      <h2 style="margin:0 0 6px;">Entrar no Nampula Friends</h2>
-      <p class="muted" style="margin:0 0 12px;">Escolhe o teu distrito (23 distritos da província de Nampula) e a tua foto de perfil.</p>
-      <form id="authForm">
-        <label>Nome completo</label>
-        <input id="regName" required placeholder="Ex.: Yara Rodrigo" />
-        <label>Distrito</label>
-        <select id="regDistrict" required></select>
-        <label>Bio curta</label>
-        <input id="regBio" placeholder="Ex.: Empreendedor em Nampula" />
-        <label>Foto de perfil</label>
-        <input id="regPhoto" type="file" accept="image/*" />
-        <div class="row" style="margin-top:8px;">
-          <img id="regPreview" class="avatar" alt="Foto" />
-          <span class="muted">Pré-visualização do perfil</span>
+  <!-- ECRÃ INICIAL: APENAS ENTRAR / CRIAR CONTA -->
+  <section id="gateScreen" class="gate-screen">
+    <div class="gate-card">
+      <div class="gate-brand">
+        <img class="logo" src="icon-ow.jpg" alt="OTHUEELA WAMPHULA" onerror="this.style.display='none'" />
+        <div>
+          <div style="font-weight:800;font-size:1.15rem;color:var(--primary-dark);">OTHUEELA WAMPHULA</div>
+          <div class="muted">Província de Nampula • 23 distritos</div>
         </div>
-        <button class="btn btn-primary" style="width:100%;margin-top:14px;" type="submit">Criar conta e entrar</button>
+      </div>
+
+      <div class="gate-switch">
+        <button type="button" id="showLoginBtn" class="active">Entrar</button>
+        <button type="button" id="showSignupBtn">Criar conta</button>
+      </div>
+
+      <form id="loginForm">
+        <label for="loginName">Nome</label>
+        <input id="loginName" type="text" required placeholder="O teu nome" />
+
+        <label for="loginPass">Palavra-passe</label>
+        <input id="loginPass" type="password" required placeholder="A tua palavra-passe" />
+
+        <button class="btn btn-primary" type="submit" style="width:100%;margin-top:16px;">Entrar</button>
+      </form>
+
+      <form id="signupForm" class="hidden">
+        <label for="signupName">Nome</label>
+        <input id="signupName" type="text" required placeholder="Ex.: Yara Rodrigo" />
+
+        <label for="signupPass">Palavra-passe</label>
+        <input id="signupPass" type="password" required minlength="4" placeholder="Cria uma palavra-passe" />
+
+        <label for="signupDistrict">Distrito da província de Nampula</label>
+        <select id="signupDistrict" required></select>
+
+        <label for="signupPhoto">Foto de perfil (opcional)</label>
+        <input id="signupPhoto" type="file" accept="image/*" />
+
+        <button class="btn btn-primary" type="submit" style="width:100%;margin-top:16px;">Criar conta e entrar</button>
       </form>
     </div>
   </section>
 
-  <!-- APP -->
-  <main id="appWrap" class="layout hidden">
-    <aside class="col-left">
-      <div class="card">
-        <div class="row" style="cursor:pointer;" onclick="openTab('profile')">
-          <img id="leftAvatar" class="avatar" alt="Perfil" />
+  <!-- APLICAÇÃO (SÓ APARECE DEPOIS DE ENTRAR OU CRIAR CONTA) -->
+  <div id="appShell" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="row">
+          <img class="logo" src="icon-ow.jpg" alt="OTHUEELA WAMPHULA" onerror="this.style.display='none'" />
           <div>
-            <div id="leftName" style="font-weight:800;"></div>
-            <div id="leftDistrict" class="pill"></div>
+            <div style="font-weight:800;">OTHUEELA WAMPHULA</div>
+            <div id="topUserInfo" class="muted"></div>
           </div>
         </div>
-        <div style="margin-top:12px;display:grid;gap:6px;">
-          <button class="btn btn-soft" style="justify-content:flex-start;" onclick="openTab('friends')">👥 Amigos</button>
-          <button class="btn btn-soft" style="justify-content:flex-start;" onclick="openTab('groups')">🏘️ Grupos de Nampula</button>
-          <button class="btn btn-soft" style="justify-content:flex-start;" onclick="openTab('live')">🔴 Transmissões ao vivo</button>
-          <button class="btn btn-soft" style="justify-content:flex-start;" onclick="openTab('chat')">🎙️ Mensagens e voz</button>
-        </div>
+
+        <nav class="nav-tabs" id="navTabs">
+          <button class="nav-tab active" data-tab="inicio">Início</button>
+          <button class="nav-tab" data-tab="feed">Feed</button>
+          <button class="nav-tab" data-tab="papo">Papo</button>
+          <button class="nav-tab" data-tab="live">Live</button>
+          <button class="nav-tab" data-tab="amigos">Amigos</button>
+          <button class="nav-tab" data-tab="grupos">Grupos</button>
+          <button class="nav-tab" data-tab="videos">Vídeos</button>
+          <button class="btn btn-soft btn-sm" id="logoutBtn" type="button">Sair</button>
+        </nav>
       </div>
+    </header>
 
-      <div class="card">
-        <label style="margin-top:0;">Filtrar feed por distrito</label>
-        <select id="districtFilter"></select>
-      </div>
-    </aside>
-
-    <section>
-      <!-- FEED -->
-      <div id="tab-feed">
-        <div class="card">
-          <div class="row-between" style="margin-bottom:8px;">
-            <strong>Stories da Província</strong>
-            <label class="btn btn-soft btn-sm" style="margin:0;">+ Criar Story <input id="storyInput" type="file" accept="image/*,video/*" hidden /></label>
-          </div>
-          <div id="storiesList" class="stories"></div>
-        </div>
-
+    <main class="layout">
+      <aside class="col-left">
         <div class="card">
           <div class="row">
-            <img id="composerAvatar" class="avatar" alt="Eu" />
-            <textarea id="postInput" placeholder="No que estás a pensar em Nampula?"></textarea>
-          </div>
-          <div class="emoji-row" id="postEmojis"></div>
-          <div class="row" style="margin-top:10px;flex-wrap:wrap;">
-            <select id="postGroup" style="max-width:210px;">
-              <option value="Geral">Grupo: Geral</option>
-              <option value="Comércio & Negócios">Grupo: Comércio & Negócios</option>
-              <option value="Estudantes">Grupo: Estudantes</option>
-              <option value="Cultura & Eventos">Grupo: Cultura & Eventos</option>
-            </select>
-            <label class="btn btn-soft btn-sm" style="margin:0;">📷 Foto <input id="postPhoto" type="file" accept="image/*" hidden /></label>
-            <label class="btn btn-soft btn-sm" style="margin:0;">🎥 Vídeo <input id="postVideo" type="file" accept="video/*" hidden /></label>
-            <button class="btn btn-soft btn-sm" id="clearDraftBtn" type="button">Limpar</button>
-            <button class="btn btn-primary btn-sm" id="publishBtn" type="button" style="margin-left:auto;">Publicar</button>
-          </div>
-          <div id="draftPreview" class="media-frame hidden"></div>
-        </div>
-
-        <div id="feedList"></div>
-      </div>
-
-      <!-- AMIGOS -->
-      <div id="tab-friends" class="hidden">
-        <div class="card">
-          <h2 style="margin:0 0 8px;">Pessoas de Nampula</h2>
-          <div id="peopleList" style="display:grid;gap:10px;"></div>
-        </div>
-      </div>
-
-      <!-- GRUPOS -->
-      <div id="tab-groups" class="hidden">
-        <div class="card">
-          <h2 style="margin:0 0 8px;">Grupos Comunitários</h2>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;" id="groupButtons"></div>
-        </div>
-      </div>
-
-      <!-- LIVE -->
-      <div id="tab-live" class="hidden">
-        <div class="card">
-          <div class="row-between">
-            <h2 style="margin:0;">Estúdio Ao Vivo</h2>
-            <span id="liveStatus" class="pill">OFFLINE</span>
-          </div>
-          <input id="liveTitle" placeholder="Título da transmissão..." style="margin-top:10px;" />
-          <div class="media-frame" style="margin-top:10px;">
-            <video id="livePreview" autoplay playsinline muted controls></video>
-          </div>
-          <div class="row" style="margin-top:10px;">
-            <button class="btn btn-live" id="goLiveBtn">🔴 Iniciar Live</button>
-            <button class="btn btn-soft hidden" id="endLiveBtn">⏹ Encerrar</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- CHAT -->
-      <div id="tab-chat" class="hidden">
-        <div class="card">
-          <h2 style="margin:0 0 8px;">Conversas & Notas de Voz</h2>
-          <div id="chatBox" class="chat-box"></div>
-          <div class="emoji-row" id="chatEmojis" style="margin-bottom:8px;"></div>
-          <div class="row">
-            <input id="chatText" placeholder="Escreve uma mensagem..." />
-            <button class="btn btn-primary" id="sendChatBtn">Enviar</button>
-          </div>
-          <div class="row" style="margin-top:8px;">
-            <button class="btn btn-soft" id="recBtn">🎙️ Gravar voz</button>
-            <button class="btn btn-live hidden" id="stopRecBtn">⏹ Enviar áudio</button>
-            <span id="recState" class="muted"></span>
-          </div>
-        </div>
-      </div>
-
-      <!-- ALERTAS -->
-      <div id="tab-alerts" class="hidden">
-        <div class="card">
-          <div class="row-between">
-            <h2 style="margin:0;">Notificações</h2>
-            <button class="btn btn-soft btn-sm" id="clearAlertsBtn">Marcar lidas</button>
-          </div>
-          <div id="alertsList" style="margin-top:10px;display:grid;gap:8px;"></div>
-        </div>
-      </div>
-
-      <!-- PERFIL -->
-      <div id="tab-profile" class="hidden">
-        <div class="card">
-          <div class="cover-box"><img id="coverImg" alt="Capa" /></div>
-          <div class="row" style="padding:0 12px;align-items:flex-end;">
-            <img id="profileImg" class="avatar avatar-lg" alt="Perfil" />
-            <div style="padding-bottom:8px;">
-              <h2 id="profileTitle" style="margin:0;"></h2>
-              <span id="profileDistrictPill" class="pill"></span>
+            <img id="sideAvatar" class="avatar" alt="Perfil" />
+            <div>
+              <div id="sideName" style="font-weight:800;"></div>
+              <span id="sideDistrict" class="pill"></span>
             </div>
           </div>
-          <label>Foto de capa</label>
-          <input id="editCover" type="file" accept="image/*" />
-          <label>Foto de perfil</label>
-          <input id="editAvatar" type="file" accept="image/*" />
-          <label>Nome</label>
-          <input id="editName" />
-          <label>Distrito</label>
-          <select id="editDistrict"></select>
-          <label>Bio</label>
-          <textarea id="editBio"></textarea>
-          <div class="row" style="margin-top:12px;flex-wrap:wrap;">
-            <button class="btn btn-primary" id="saveProfileBtn">Guardar perfil</button>
-            <button class="btn btn-soft" id="switchAccountBtn">Sair</button>
+          <label style="margin-top:12px;">Filtrar por distrito</label>
+          <select id="districtFilter"></select>
+        </div>
+      </aside>
+
+      <section>
+        <div id="tab-inicio">
+          <div class="card">
+            <div class="row" style="margin-bottom:12px;">
+              <img id="inicioAvatar" class="avatar avatar-lg" alt="Perfil" />
+              <div>
+                <h2 id="inicioGreeting" style="margin:0;"></h2>
+                <span id="inicioDistrict" class="pill"></span>
+                <div class="muted" style="margin-top:4px;">OTHUEELA WAMPHULA • Rede social dos 23 distritos de Nampula.</div>
+              </div>
+            </div>
+            <div class="row" style="flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" onclick="openTab('feed')">Ir para Feed</button>
+              <button class="btn btn-soft btn-sm" onclick="openTab('papo')">Abrir Papo</button>
+              <button class="btn btn-live btn-sm" onclick="openTab('live')">Fazer Live</button>
+              <button class="btn btn-soft btn-sm" onclick="openTab('videos')">Ver Vídeos</button>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <aside class="col-right">
-      <div class="card">
-        <h3 style="margin:0 0 6px;">Comunidade Nampula</h3>
-        <p class="muted" style="margin:0;">23 distritos conectados. Reage, comenta, cria grupos e partilha vídeos ou notas de voz.</p>
-      </div>
-      <div class="card">
-        <h3 style="margin:0 0 8px;">Amigos (<span id="friendsCount">0</span>)</h3>
-        <div id="miniFriends" class="muted">Ainda sem amigos adicionados.</div>
-      </div>
-    </aside>
-  </main>
+        <div id="tab-feed" class="hidden">
+          <div class="card">
+            <div class="row">
+              <img id="composerAvatar" class="avatar" alt="Eu" />
+              <textarea id="postInput" placeholder="Partilha algo no OTHUEELA WAMPHULA..."></textarea>
+            </div>
+            <div class="emoji-row" id="postEmojis"></div>
+            <div class="row" style="margin-top:10px;flex-wrap:wrap;">
+              <select id="postGroup" style="max-width:200px;">
+                <option value="Geral">Geral</option>
+                <option value="Comércio">Comércio</option>
+                <option value="Estudantes">Estudantes</option>
+                <option value="Cultura">Cultura</option>
+              </select>
+              <label class="btn btn-soft btn-sm" style="margin:0;">📷 Foto <input id="postPhoto" type="file" accept="image/*" hidden /></label>
+              <label class="btn btn-soft btn-sm" style="margin:0;">🎥 Vídeo <input id="postVideo" type="file" accept="video/*" hidden /></label>
+              <button class="btn btn-primary btn-sm" id="publishBtn" type="button" style="margin-left:auto;">Publicar</button>
+            </div>
+            <div id="draftPreview" class="media-frame hidden"></div>
+          </div>
+          <div id="feedList"></div>
+        </div>
+
+        <div id="tab-papo" class="hidden">
+          <div class="card">
+            <h2 style="margin:0 0 10px;">Papo</h2>
+            <div class="messenger-grid">
+              <div class="thread-list" id="threadList"></div>
+              <div class="chat-panel">
+                <div class="row-between" style="padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:8px;">
+                  <div class="row">
+                    <img id="activeThreadAvatar" class="avatar" alt="" />
+                    <div>
+                      <div id="activeThreadName" style="font-weight:800;"></div>
+                      <div class="muted">Ativo agora <span class="dot-online"></span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="papoMessages" class="chat-messages"></div>
+                <div class="emoji-row" id="papoEmojis" style="margin-bottom:8px;"></div>
+
+                <div class="composer-pill">
+                  <label style="margin:0;cursor:pointer;" title="Enviar foto">
+                    🖼️ <input id="papoPhotoInput" type="file" accept="image/*" hidden />
+                  </label>
+                  <input id="papoInput" type="text" placeholder="Aa — Escreve uma mensagem..." />
+                  <button class="btn btn-soft btn-sm" id="papoRecBtn" type="button" title="Nota de voz">🎙️</button>
+                  <button class="btn btn-live btn-sm hidden" id="papoStopRecBtn" type="button">⏹</button>
+                  <button class="btn btn-primary btn-sm" id="papoSendBtn" type="button">Enviar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-live" class="hidden">
+          <div class="card">
+            <div class="row-between">
+              <h2 style="margin:0;">Transmissão ao Vivo</h2>
+              <span id="liveBadge" class="pill">OFFLINE</span>
+            </div>
+            <input id="liveTitle" placeholder="Título da tua live..." style="margin-top:10px;" />
+            <div class="media-frame" style="margin-top:10px;">
+              <video id="liveVideo" autoplay playsinline muted controls></video>
+            </div>
+            <div class="row" style="margin-top:10px;">
+              <button class="btn btn-live" id="startLiveBtn" type="button">🔴 Iniciar Live</button>
+              <button class="btn btn-soft hidden" id="stopLiveBtn" type="button">⏹ Encerrar</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-amigos" class="hidden">
+          <div class="card">
+            <h2 style="margin:0 0 10px;">Amigos de Nampula</h2>
+            <div id="friendsList" style="display:grid;gap:10px;"></div>
+          </div>
+        </div>
+
+        <div id="tab-grupos" class="hidden">
+          <div class="card">
+            <h2 style="margin:0 0 10px;">Grupos</h2>
+            <div id="groupsList" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+          </div>
+        </div>
+
+        <div id="tab-videos" class="hidden">
+          <div class="card">
+            <h2 style="margin:0 0 10px;">Vídeos</h2>
+            <div id="videosList"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="col-right">
+        <div class="card">
+          <h3 style="margin:0 0 6px;">OTHUEELA WAMPHULA</h3>
+          <p class="muted" style="margin:0;">23 distritos de Nampula ligados num só espaço.</p>
+        </div>
+      </aside>
+    </main>
+  </div>
 
   <div id="toast" class="toast"></div>
 
@@ -402,69 +481,22 @@
       "Moma", "Monapo", "Mossuril", "Muecate", "Murrupula", "Nacala-a-Velha",
       "Nacala Porto", "Nampula (Cidade/Distrito)", "Nacaroa", "Rapale", "Ribáuè"
     ];
-    const GROUPS = ["Geral", "Comércio & Negócios", "Estudantes", "Cultura & Eventos"];
-    const EMOJIS = ["👍", "❤️", "😂", "😮", "😢", "🔥", "🇲🇿", "👏", "🎉", "🎙️"];
-    const SUGGESTED_PEOPLE = [
-      { name: "Amélia Mucavel", district: "Nacala Porto", bio: "Comércio e logística" },
-      { name: "Hélder Nhantumbo", district: "Ilha de Moçambique", bio: "Turismo e história" },
-      { name: "Sónia Macuácua", district: "Monapo", bio: "Professora e voluntária" },
-      { name: "Dércio Tivane", district: "Ribáuè", bio: "Agricultura e jovens" }
+    const GROUPS = ["Geral", "Comércio", "Estudantes", "Cultura"];
+    const EMOJIS = ["👍", "❤️", "😂", "😮", "🔥", "🇲🇿", "👏", "🎉"];
+    const CONTACTS = [
+      { id: "amelia", name: "Amélia Mucavel", district: "Nacala Porto" },
+      { id: "helder", name: "Hélder Nhantumbo", district: "Ilha de Moçambique" },
+      { id: "sonia", name: "Sónia Macuácua", district: "Monapo" }
     ];
 
     const KEYS = {
-      user: "nf_fb_user_v1",
-      posts: "nf_fb_posts_v1",
-      stories: "nf_fb_stories_v1",
-      friends: "nf_fb_friends_v1",
-      chat: "nf_fb_chat_v1",
-      alerts: "nf_fb_alerts_v1"
+      accounts: "ow_v1_accounts",
+      session: "ow_v1_session",
+      posts: "ow_v1_posts",
+      friends: "ow_v1_friends",
+      threads: "ow_v1_threads"
     };
 
-    let user = JSON.parse(localStorage.getItem(KEYS.user) || "null");
-    let posts = JSON.parse(localStorage.getItem(KEYS.posts) || "[]");
-    let stories = JSON.parse(localStorage.getItem(KEYS.stories) || "[]");
-    let friends = JSON.parse(localStorage.getItem(KEYS.friends) || "[]");
-    let chat = JSON.parse(localStorage.getItem(KEYS.chat) || "[]");
-    let alerts = JSON.parse(localStorage.getItem(KEYS.alerts) || "[]");
-
-    let draftMedia = { type: null, url: null };
-    let regPhotoUrl = null;
-    let liveStream = null;
-    let recorder = null;
-    let audioChunks = [];
-    let activeGroupFilter = null;
-
-    const esc = (s = "") => s.replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    const toast = (msg) => {
-      const el = document.getElementById("toast");
-      el.textContent = msg; el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2200);
-    };
-    const avatarSvg = (name = "NF") => {
-      const init = name.split(" ").map(p => p[0]).join("").slice(0,2).toUpperCase() || "NF";
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" rx="60" fill="#1877f2"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="42" font-weight="700">${init}</text></svg>`;
-      return "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svg)));
-    };
-    const readFile = (file, cb) => {
-      if (!file) return;
-      const r = new FileReader();
-      r.onload = () => cb(r.result);
-      r.readAsDataURL(file);
-    };
-
-    function saveAll() {
-      localStorage.setItem(KEYS.user, JSON.stringify(user));
-      localStorage.setItem(KEYS.posts, JSON.stringify(posts));
-      localStorage.setItem(KEYS.stories, JSON.stringify(stories));
-      localStorage.setItem(KEYS.friends, JSON.stringify(friends));
-      localStorage.setItem(KEYS.chat, JSON.stringify(chat));
-      localStorage.setItem(KEYS.alerts, JSON.stringify(alerts));
-    }
-
-    function addAlert(text) {
-      alerts.unshift({ id: crypto.randomUUID(), text, read: false, time: new Date().toLocaleTimeString("pt-MZ", { hour: "2-digit", minute: "2-digit" }) });
-      saveAll();
-      renderAlerts();
-    }
-
-    functio
+    let accounts = JSON.parse(localStorage.getItem(KEYS.accounts) || "[]");
+    let currentUser = JSON.parse(localStorage.getItem(KEYS.session) || "null");
+    let posts = JSON.parse(localStorage.getItem(KEYS
